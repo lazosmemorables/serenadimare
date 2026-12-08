@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Serena di Mare Web V6.5.2 · favicon y vista previa al compartir · base V6.5.1 -->
+<!-- Serena di Mare Web V6.6 · mitad y mitad (cualquier par de sabores, mismo precio) · base V6.5.2 -->
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
@@ -113,6 +113,26 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .size-row.has-thumb .menu-controls{grid-column:4;grid-row:1}
 @media(max-width:400px){.size-row.has-thumb{grid-template-columns:40px minmax(0,1fr) auto;row-gap:2px}.size-row.has-thumb .size-thumb{width:40px;height:40px;grid-row:1/3;align-self:center}.size-row.has-thumb .size-row-price{grid-column:2;grid-row:2;font-size:15px}.size-row.has-thumb .menu-controls{grid-column:3;grid-row:1/3}.size-row.has-thumb .size-row-label{align-self:end}}
 @media(prefers-reduced-motion:reduce){.pz-photo img{transition:none;transform:none}}
+/* V6.6 · mitad y mitad */
+.half-card{border-top:1px solid var(--hair)}
+.half-card .num{font-size:20px;margin-top:4px}
+.half-body{grid-column:2/-1;display:grid;gap:10px}
+.half-preview{position:relative;width:min(100%,300px);aspect-ratio:1;margin:4px auto 6px;border-radius:50%;background:#ead9c3;box-shadow:inset 0 0 0 2px #c9b9a1;overflow:hidden}
+.half-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.half-preview .half-a{clip-path:inset(0 50% 0 0)}.half-preview .half-b{clip-path:inset(0 0 0 50%)}
+.half-preview .half-line{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff8e8;box-shadow:0 0 6px #0004}
+.half-lbl{position:absolute;bottom:14%;max-width:44%;padding:4px 8px;background:#f8f2e5eb;color:#231c17;font-size:12px;font-weight:800;line-height:1.2;text-align:center}
+.half-lbl-a{right:calc(50% + 8px)}.half-lbl-b{left:calc(50% + 8px)}
+.half-step{display:flex;align-items:center;gap:10px;margin:8px 0 0;font-size:15px;font-weight:800}
+.half-step b{width:26px;height:26px;border-radius:50%;background:var(--wine);color:#fff8e8;display:grid;place-items:center;font-size:13px;flex:none}
+.half-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.half-opt{min-height:52px;padding:8px 10px;border:1px solid var(--hair);background:#fffaf0;color:var(--ink);text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px;cursor:pointer}
+.half-opt strong{font-size:15px;font-weight:800;line-height:1.2}.half-opt small{font-size:12px;color:var(--muted);font-weight:600}
+.half-opt[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff8e8}.half-opt[aria-pressed=true] small{color:#f1d9cf}
+.half-opt:disabled{opacity:.35;cursor:default}
+.half-add{width:100%;min-height:54px;margin-top:8px;display:flex;align-items:center;justify-content:center;border:0;background:var(--wine);color:#fff8e8;font:800 16px/1 var(--sans,inherit);cursor:pointer}
+.half-add:disabled{opacity:.45;cursor:default}
+.half-note{margin:0;font-size:13px;font-weight:700;color:var(--wine);min-height:18px}
 </style>
 </head>
 <body>
@@ -125,7 +145,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 
 <main class="wrap">
 <div class="intro"><h2>Las pizzas</h2><small class="js-only">Elige tamaño y cantidad<br>en cada sabor.</small><small class="fallback-only">Elige las porciones<br>junto a tu sabor.</small></div>
-<p class="selection js-only" id="selection">Pequeña: 4 porciones · Mediana: 8 porciones. Puedes pedir varios sabores y tamaños.</p>
+<p class="selection js-only" id="selection">Pequeña: 4 porciones · Mediana: 8 porciones. Puedes pedir varios sabores, tamaños o mitad y mitad.</p>
 <p class="selection fallback-only">Pequeña (4 porciones) · <strong>$25.000</strong> &nbsp; / &nbsp; Mediana (8 porciones) · <strong>$35.000</strong></p>
 <section id="menu" aria-label="Sabores de pizza">
 <article class="pizza"><span class="num" aria-hidden="true">01</span><div class="item-detail"><div><h3>Pepperoni</h3></div></div><div class="direct"><a aria-label="Pedir Pepperoni de 4 porciones por WhatsApp" href="https://wa.me/573005041533?text=Hola%2C%20Serena%20di%20Mare.%20Quiero%20pedir%20una%20pizza%20Pepperoni%20peque%C3%B1a%20de%204%20porciones.%20%C2%BFMe%20confirman%20disponibilidad%3F">Pequeña<br>4 porc.</a><a aria-label="Pedir Pepperoni de 8 porciones por WhatsApp" href="https://wa.me/573005041533?text=Hola%2C%20Serena%20di%20Mare.%20Quiero%20pedir%20una%20pizza%20Pepperoni%20mediana%20de%208%20porciones.%20%C2%BFMe%20confirman%20disponibilidad%3F">Mediana<br>8 porc.</a></div></article>
@@ -214,7 +234,7 @@ const cart=new Map();
 const byId=id=>document.getElementById(id);
 let size=8, method="recogida";
 const CART_KEY="sdm.cart.v6", CART_TTL=24*60*60*1000;
-function restoreCart(){try{const saved=JSON.parse(localStorage.getItem(CART_KEY)||"null");if(!saved||!Number.isFinite(saved.savedAt)||Date.now()-saved.savedAt>=CART_TTL||saved.savedAt>Date.now()||!Array.isArray(saved.lines)){localStorage.removeItem(CART_KEY);return;}for(const l of saved.lines){if(!l||!Number.isInteger(l.qty)||l.qty<1||l.qty>99||![4,8].includes(l.size)||!PIZZAS.some(p=>p.id===l.id))continue;cartChange(l.id,l.size,l.qty);}if([4,8].includes(saved.size))size=saved.size;}catch{}}
+function restoreCart(){try{const saved=JSON.parse(localStorage.getItem(CART_KEY)||"null");if(!saved||!Number.isFinite(saved.savedAt)||Date.now()-saved.savedAt>=CART_TTL||saved.savedAt>Date.now()||!Array.isArray(saved.lines)){localStorage.removeItem(CART_KEY);return;}for(const l of saved.lines){if(!l||typeof l.id!=="string"||!Number.isInteger(l.qty)||l.qty<1||l.qty>99||![4,8].includes(l.size)||!itemInfo(l.id))continue;cartChange(l.id,l.size,l.qty);}if([4,8].includes(saved.size))size=saved.size;}catch{}}
 function saveCart(){try{if(!cart.size){localStorage.removeItem(CART_KEY);return;}localStorage.setItem(CART_KEY,JSON.stringify({savedAt:Date.now(),size,lines:linesFor(cart).map(({id,size,qty})=>({id,size,qty}))}));}catch{}}
 const DELIVERY_FEE=5000;
 const deliveryFee=m=>m==="domicilio"?DELIVERY_FEE:0;
@@ -223,7 +243,13 @@ function updateDelivery(){const shipping=method!=="recogida", external=method===
 
 function subtotal(lines){return lines.reduce((sum,l)=>sum+l.qty*PRICES[l.size],0);}
 function linesFor(map){return [...map.values()].filter(l=>l.qty>0);}
-function cartChange(id,s,delta){const p=PIZZAS.find(x=>x.id===id);if(!p||!Object.prototype.hasOwnProperty.call(PRICES,s))return 0;const k=id+":"+s;const qty=Math.max(0,Math.min(99,(cart.get(k)?.qty||0)+delta));if(qty)cart.set(k,{id,name:p.name,size:s,qty});else cart.delete(k);return qty;}
+// Mitad y mitad: id "mitad:<sabor>+<sabor>", en el orden de la carta para que la misma combinación se sume.
+function halfId(a,b){const ia=PIZZAS.findIndex(p=>p.id===a),ib=PIZZAS.findIndex(p=>p.id===b);if(ia<0||ib<0||ia===ib)return "";return "mitad:"+(ia<ib?a+"+"+b:b+"+"+a);}
+function itemInfo(id){
+ if(id.startsWith("mitad:")){const[a,b]=id.slice(6).split("+");const pa=PIZZAS.find(p=>p.id===a),pb=PIZZAS.find(p=>p.id===b);if(!pa||!pb||a===b||halfId(a,b)!==id)return null;return{name:"Mitad "+pa.name+" / mitad "+pb.name,half:true};}
+ const p=PIZZAS.find(x=>x.id===id);return p?{name:p.name,half:false}:null;
+}
+function cartChange(id,s,delta){const info=itemInfo(id);if(!info||!Object.prototype.hasOwnProperty.call(PRICES,s))return 0;const k=id+":"+s;const qty=Math.max(0,Math.min(99,(cart.get(k)?.qty||0)+delta));if(qty)cart.set(k,{id,name:info.name,size:s,qty,half:info.half});else cart.delete(k);return qty;}
 function whatsapp(lines,m,details){
  if(!lines.length)return "";
  const shipping=m!=="recogida", fee=deliveryFee(m);
@@ -262,7 +288,43 @@ function renderMenu(){
   }
   if(fig)row.append(fig);row.append(num,box,sizes);rows.push(row);
  });
+ rows.push(renderHalf());
  byId("menu").replaceChildren(...rows);
+}
+const half={size:8,a:"",b:""};
+function renderHalf(){
+ const row=make("article","pizza pizza-v62 half-card");row.id="mitad";
+ const num=make("span","num","½");num.setAttribute("aria-hidden","true");
+ const box=make("div","item-detail"),info=make("div");info.append(make("h3","","Mitad y mitad"),make("p","pizza-desc","Dos sabores en una pizza, al mismo precio."));box.append(info);
+ const body=make("div","half-body");
+ const prev=make("div","half-preview");prev.setAttribute("aria-hidden","true");
+ const imgA=make("img","half-a"),imgB=make("img","half-b");for(const im of [imgA,imgB]){im.alt="";im.loading="lazy";im.decoding="async";im.width=im.height=360;}
+ const lblA=make("span","half-lbl half-lbl-a","Primera mitad"),lblB=make("span","half-lbl half-lbl-b","Segunda mitad");
+ prev.append(imgA,imgB,make("i","half-line"),lblA,lblB);
+ const step=(n,t)=>{const h=make("p","half-step");h.append(make("b","",String(n)),t);return h;};
+ const group=(label)=>{const g=make("div","half-options");g.setAttribute("role","group");g.setAttribute("aria-label",label);return g;};
+ const gs=group("Tamaño de la pizza mitad y mitad"),ga=group("Sabor de la primera mitad"),gb=group("Sabor de la segunda mitad");
+ const opt=(g,txt,sub,on)=>{const b=make("button","half-opt");b.type="button";b.append(make("strong","",txt));if(sub)b.append(make("small","",sub));b.addEventListener("click",on);g.append(b);return b;};
+ const sizeBtns=[4,8].map(sz=>opt(gs,SIZE_NAMES[sz],(sz/2)+" + "+(sz/2)+" porciones · "+money(PRICES[sz]),()=>{half.size=sz;paint();}));
+ const aBtns=PIZZAS.map(p=>opt(ga,p.name,"",()=>{half.a=p.id;if(half.b===p.id)half.b="";paint();}));
+ const bBtns=PIZZAS.map(p=>opt(gb,p.name,"",()=>{if(p.id!==half.a){half.b=p.id;paint();}}));
+ const add=make("button","btn half-add");add.type="button";
+ const note=make("p","half-note");note.setAttribute("aria-live","polite");
+ add.addEventListener("click",()=>{const id=halfId(half.a,half.b);if(!id)return;const n=cartChange(id,half.size,1);saveCart();refresh();
+  note.textContent="Agregada. En tu pedido: "+n+" × "+itemInfo(id).name+" ("+SIZE_NAMES[half.size]+").";byId("live").textContent=note.textContent;});
+ function paint(){
+  sizeBtns.forEach((b,i)=>b.setAttribute("aria-pressed",String([4,8][i]===half.size)));
+  aBtns.forEach((b,i)=>b.setAttribute("aria-pressed",String(PIZZAS[i].id===half.a)));
+  bBtns.forEach((b,i)=>{const id=PIZZAS[i].id;b.setAttribute("aria-pressed",String(id===half.b));b.disabled=id===half.a;});
+  const t=half.size===4?"pequena":"mediana",pa=PIZZAS.find(p=>p.id===half.a),pb=PIZZAS.find(p=>p.id===half.b);
+  imgA.hidden=!pa;imgB.hidden=!pb;if(pa)imgA.src="img/"+pa.id+"-"+t+"-sq.webp";if(pb)imgB.src="img/"+pb.id+"-"+t+"-sq.webp";
+  lblA.textContent=pa?pa.name:"Primera mitad";lblB.textContent=pb?pb.name:"Segunda mitad";
+  const ok=!!(pa&&pb);add.disabled=!ok;
+  add.textContent=ok?"Agregar · "+money(PRICES[half.size]):"Elige los dos sabores";
+  add.setAttribute("aria-label",ok?"Agregar mitad "+pa.name+" y mitad "+pb.name+", "+sizeLabel(half.size):"Elige los dos sabores para agregar");
+ }
+ body.append(prev,step(1,"Elige el tamaño"),gs,step(2,"Primera mitad"),ga,step(3,"Segunda mitad"),gb,add,note);
+ row.append(num,box,body);paint();return row;
 }
 function refreshMenuQuantities(){document.querySelectorAll(".size-row").forEach(el=>{const n=cart.get(el.dataset.key)?.qty||0;el.classList.toggle("has-qty",!!n);el.querySelector(".menu-minus").hidden=!n;const qty=el.querySelector(".menu-qty");qty.hidden=!n;qty.textContent=String(n);const plus=el.querySelector(".menu-plus");plus.classList.toggle("is-empty",!n);plus.querySelector(".menu-add-text").hidden=!!n;plus.disabled=n>=99;});}
 function refresh(focus){
