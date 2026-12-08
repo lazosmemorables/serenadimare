@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Serena di Mare Web V6.7 · pedido llega al OS como "Por confirmar" con referencia, mensaje de WhatsApp más corto, celular, mapa de Botánika · base V6.6 -->
+<!-- Serena di Mare Web V6.7.1 · pedidos anticipados antes de las 6:30 p. m. y enlaces exactos de Google Maps y Waze · base V6.7 · pedido llega al OS como "Por confirmar" con referencia, mensaje de WhatsApp más corto, celular, mapa de Botánika · base V6.6 -->
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
@@ -168,6 +168,9 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .sent-ref{margin:0 0 10px;padding:12px 14px;border:1px solid var(--hair);border-radius:12px;color:var(--ink);font-size:14px;line-height:1.45}
 .sent-ref b{color:var(--wine)}
+.service-status[data-open="pre"]{background:#f4e4c6;color:#5e151a;border-color:#f4e4c6}
+.welcome-closed[data-phase="anticipado"]{color:var(--ink);background:#f4e4c666;border-color:#c9b9a1}
+.order-status-note[data-phase="anticipado"]{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -227,8 +230,8 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 <p><span class="ubi-dot ubi-dot-zona"></span><span><b>Domicilio $5.000</b> a conjuntos de Zona Manzanillo</span></p>
 </div>
 <div class="ubi-acciones">
-<a class="ubi-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Botanika%20Serena%20del%20Mar%20Cartagena" target="_blank" rel="noopener">Abrir en Google Maps</a>
-<a class="ubi-btn" href="https://waze.com/ul?q=Botanika%20Serena%20del%20Mar%20Cartagena&amp;navigate=yes" target="_blank" rel="noopener">Abrir en Waze</a>
+<a class="ubi-btn" href="https://maps.google.com/?q=Botanika%20-%20Serena%20del%20Mar,%20Sector%20Coral%20Serena%20del%20Mar%20Lote%20Coral%207,%20Manzanillo,%20Cartagena%20de%20Indias,%20Bol%C3%ADvar&amp;ftid=0x8ef63b0075db7f19:0xc46211f965d21247" target="_blank" rel="noopener">Abrir en Google Maps</a>
+<a class="ubi-btn" href="https://waze.com/ul/hd3f7f4wh0" target="_blank" rel="noopener">Abrir en Waze</a>
 </div>
 <p class="ubi-nota">El punto exacto de recogida te lo enviamos por WhatsApp al confirmar tu pedido.</p>
 </section>
@@ -236,7 +239,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 </main>
 <div class="dock"><div class="wrap"><div class="dock-summary js-only"><span id="count">0 pizzas</span><strong id="subtotal">$0</strong></div><button class="checkout js-only" id="review" type="button" disabled>Ver pedido <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12h15m-6-5.5 6 5.5-6 5.5"/></svg></button><span class="fallback-only">Serena di Mare</span><a class="checkout fallback-only" href="https://wa.me/573005041533">Pedir por WhatsApp <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.5a7.8 7.8 0 0 1-8 7.5 9 9 0 0 1-3.1-.6L5 20l.9-3.5A7.2 7.2 0 0 1 4 11.5 7.8 7.8 0 0 1 12 4a7.8 7.8 0 0 1 8 7.5Z"/><path d="M8.5 11.5h6.7m-2.6-2.4 2.6 2.4-2.6 2.4"/></svg></a></div></div>
 <p class="sr" id="live" role="status" aria-live="polite"></p>
-<dialog class="welcome" id="welcome" aria-labelledby="welcomeTitle" aria-describedby="welcomeConfirm"><div class="welcome-brand"><img id="welcomeLogo" alt="Serena di Mare · Pizzería tradicional" width="136" height="76"></div><div class="welcome-content"><p class="welcome-kicker">Un gusto tenerte aquí</p><h2 id="welcomeTitle">Bienvenido a<br>Serena di Mare</h2><p class="welcome-copy">Felicidad en cada porción.<br>Pizza artesanal, delgada y crocante.</p><div class="welcome-hours"><small>Nuestro horario de atención</small><strong>6:30 p. m. – 9:00 p. m.</strong></div><p class="welcome-note" id="welcomeConfirm">Tu pedido estará confirmado cuando te respondamos por WhatsApp.</p><p class="welcome-closed" id="welcomeClosed" hidden>En este momento estamos cerrados. Puedes consultar la carta y enviarnos tu pedido; te confirmaremos la disponibilidad cuando estemos atendiendo.</p><button class="primary" id="startOrder" type="button">Pedir ahora <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h15m-6-5.5 6 5.5-6 5.5"/></svg></button><p class="welcome-service">Solo Pick Up y Delivery<br>Entrega gratis en Botánika<br>Domicilios Zona Manzanillo: $5.000</p></div></dialog>
+<dialog class="welcome" id="welcome" aria-labelledby="welcomeTitle" aria-describedby="welcomeConfirm"><div class="welcome-brand"><img id="welcomeLogo" alt="Serena di Mare · Pizzería tradicional" width="136" height="76"></div><div class="welcome-content"><p class="welcome-kicker">Un gusto tenerte aquí</p><h2 id="welcomeTitle">Bienvenido a<br>Serena di Mare</h2><p class="welcome-copy">Felicidad en cada porción.<br>Pizza artesanal, delgada y crocante.</p><div class="welcome-hours"><small>Horario de entregas</small><strong>6:30 p. m. – 9:00 p. m.</strong></div><p class="welcome-note" id="welcomeConfirm">Tu pedido estará confirmado cuando te respondamos por WhatsApp.</p><p class="welcome-closed" id="welcomeClosed" hidden></p><button class="primary" id="startOrder" type="button">Pedir ahora <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h15m-6-5.5 6 5.5-6 5.5"/></svg></button><p class="welcome-service">Solo Pick Up y Delivery<br>Entrega gratis en Botánika<br>Domicilios Zona Manzanillo: $5.000</p></div></dialog>
 <dialog id="receipt" aria-labelledby="receiptTitle"><div class="receipt">
 <div class="receipt-head"><h2 id="receiptTitle">Tu pedido</h2><button class="close" type="button" id="close" aria-label="Cerrar y volver a la carta"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div>
 <div id="lines"></div><button id="clearCart" class="clear-cart" type="button">Vaciar carrito</button><div class="total"><span>Subtotal de pizzas</span><span id="receiptTotal">$0</span></div><form id="orderForm" class="order-form">
@@ -252,7 +255,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 <div class="delivery-summary" aria-live="polite"><div><span>Subtotal de pizzas</span><span id="finalSubtotal">$0</span></div><div><span id="feeLabel">Recogida</span><span id="deliveryFee">Gratis</span></div><div class="grand-total"><strong>Total a pagar</strong><strong id="grandTotal">$0</strong></div></div>
 <p class="hint" id="hint">Confirma disponibilidad y horario de recogida por WhatsApp.</p>
 <div class="payment" id="payment" hidden><strong>Transferencia</strong><p class="hint">Primero confirma disponibilidad y total por WhatsApp.</p><code id="payKey"></code><br><button class="copy" id="copy" type="button">Copiar llave</button><span id="copyStatus" role="status"></span></div>
-<div class="receipt-actions"><p class="sent-ref" id="sentRef" role="status" hidden></p><p class="order-status-note" id="orderClosed" hidden>Estamos cerrados. Puedes enviarnos tu pedido, pero quedará pendiente de confirmación por WhatsApp.</p><button class="primary" id="send" type="submit" disabled>Enviar pedido por WhatsApp <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.5a7.8 7.8 0 0 1-8 7.5 9 9 0 0 1-3.1-.6L5 20l.9-3.5A7.2 7.2 0 0 1 4 11.5 7.8 7.8 0 0 1 12 4a7.8 7.8 0 0 1 8 7.5Z"/><path d="M8.5 11.5h6.7m-2.6-2.4 2.6 2.4-2.6 2.4"/></svg></button>
+<div class="receipt-actions"><p class="sent-ref" id="sentRef" role="status" hidden></p><p class="order-status-note" id="orderClosed" hidden></p><button class="primary" id="send" type="submit" disabled>Enviar pedido por WhatsApp <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.5a7.8 7.8 0 0 1-8 7.5 9 9 0 0 1-3.1-.6L5 20l.9-3.5A7.2 7.2 0 0 1 4 11.5 7.8 7.8 0 0 1 12 4a7.8 7.8 0 0 1 8 7.5Z"/><path d="M8.5 11.5h6.7m-2.6-2.4 2.6 2.4-2.6 2.4"/></svg></button>
 <p class="hint">Se abrirá WhatsApp con tu pedido y tus datos. Toca Enviar y espera nuestra confirmación.</p>
 <button class="continue" type="button" id="continue">Seguir agregando pizzas</button></div></form>
 </div></dialog>
@@ -272,11 +275,24 @@ function isServiceOpen(now=new Date(),mode=remoteMode??SERVICE_CONFIG.mode){
  const mins=Number(parts.find(p=>p.type==="hour").value)*60+Number(parts.find(p=>p.type==="minute").value);
  return mins>=SERVICE_CONFIG.opensAt&&mins<SERVICE_CONFIG.closesAt;
 }
+/* Antes de las 6:30 p. m. se reciben pedidos anticipados; se despachan desde la apertura. */
+function servicePhase(now=new Date()){
+ const mode=remoteMode??SERVICE_CONFIG.mode;
+ if(mode==="closed")return"cerrado";if(mode==="open")return"abierto";
+ const parts=serviceClock.formatToParts(now);
+ const mins=Number(parts.find(p=>p.type==="hour").value)*60+Number(parts.find(p=>p.type==="minute").value);
+ return mins<SERVICE_CONFIG.opensAt?"anticipado":mins<SERVICE_CONFIG.closesAt?"abierto":"cerrado";
+}
+const PHASE_TEXT={
+ anticipado:{pill:"Recibiendo pedidos",welcome:"Ya estamos recibiendo pedidos. Haz el tuyo desde ahora y lo despachamos a partir de las 6:30 p. m.",order:"Tu pedido queda apartado. Lo despachamos a partir de las 6:30 p. m."},
+ abierto:{pill:"Abierto"},
+ cerrado:{pill:"Cerrado por hoy",welcome:"Por hoy ya cerramos. Mañana recibimos pedidos desde temprano y despachamos a partir de las 6:30 p. m.",order:"Por hoy ya cerramos. Si lo envías ahora, te confirmamos por WhatsApp."}
+};
 function updateServiceStatus(){
- const open=isServiceOpen(),status=byId("serviceStatus"),text=open?"Abierto":"Cerrado";
- if(status.textContent!==text)status.textContent=text;
- status.dataset.open=String(open);status.hidden=false;
- byId("welcomeClosed").hidden=open;byId("orderClosed").hidden=open;
+ const phase=servicePhase(),t=PHASE_TEXT[phase],status=byId("serviceStatus");
+ if(status.textContent!==t.pill)status.textContent=t.pill;
+ status.dataset.open=phase==="abierto"?"true":phase==="anticipado"?"pre":"false";status.hidden=false;
+ for(const[id,key]of[["welcomeClosed","welcome"],["orderClosed","order"]]){const n=byId(id);n.hidden=!t[key];if(t[key])n.textContent=t[key];n.dataset.phase=phase;}
 }
 async function refreshRemoteStatus(){
  if(!SERVICE_CONFIG.statusEndpoint)return;
@@ -337,7 +353,7 @@ function whatsapp(lines,m,details){
   "Total: "+money(total)+(fee?" (incluye domicilio)":""),
   m==="recogida"?"Paso a recoger a Botánika":m==="botanika"?"Entrega en Botánika: "+donde:"Domicilio: "+details.community+(donde?", "+donde:""),
   "Pago: "+details.pay.toLowerCase(),...(details.notes?["Nota: "+details.notes]:[]),"",
-  "Pedido #"+details.ref+(!isServiceOpen()?" · lo envío fuera del horario":"")].join("\n");
+  "Pedido #"+details.ref+({anticipado:" · para despachar desde las 6:30 p. m.",cerrado:" · lo envío después del cierre"}[servicePhase()]||"")].join("\n");
  return "https://wa.me/"+WA+"?text="+encodeURIComponent(message);
 }
 /* Pedido al OS: la carta nunca espera respuesta; WhatsApp se abre igual aunque falle la red. */
