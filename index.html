@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Serena di Mare Web V6.6 · mitad y mitad (cualquier par de sabores, mismo precio) · base V6.5.2 -->
+<!-- Serena di Mare Web V6.7 · pedido llega al OS como "Por confirmar" con referencia, mensaje de WhatsApp más corto, celular, mapa de Botánika · base V6.6 -->
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
@@ -133,6 +133,41 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .half-add{width:100%;min-height:54px;margin-top:8px;display:flex;align-items:center;justify-content:center;border:0;background:var(--wine);color:#fff8e8;font:800 16px/1 var(--sans,inherit);cursor:pointer}
 .half-add:disabled{opacity:.45;cursor:default}
 .half-note{margin:0;font-size:13px;font-weight:700;color:var(--wine);min-height:18px}
+/* V6.7 · ubicación */
+.ubicacion{margin:34px 0 8px;padding-top:26px;border-top:1px solid var(--hair)}
+.ubi-eyebrow{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--wine)}
+.ubicacion h2{margin:0 0 14px;font-family:var(--serif);font-weight:700;font-size:clamp(30px,8vw,40px);line-height:1;letter-spacing:-.02em}
+.ubi-mapa{margin:0;border:1px solid var(--hair);background:#f8f2e5}
+.ubi-mapa{position:relative}
+.ubi-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ubi-scroll::-webkit-scrollbar{display:none}
+.ubi-mapa svg{display:block;width:100%;min-width:540px;height:auto}
+.ubi-desliza{display:none;padding:7px 10px;border-top:1px solid var(--hair);font-size:12px;font-weight:700;color:var(--muted);text-align:right}
+@media (max-width:600px){.ubi-desliza{display:block}}
+.ubi-mar{font:800 7px var(--sans);letter-spacing:.32em;fill:#8fa39e}
+.ubi-via{font:700 7.4px var(--sans);fill:#675748;letter-spacing:.02em}
+.ubi-via-fuerte{fill:#8a7a69}
+.ubi-lugar{font:800 6.6px var(--sans);fill:#231c17}
+.ubi-zona{font:800 9px var(--sans);letter-spacing:.24em;fill:#a69580}
+.ubi-zona-txt{font:800 7px var(--sans);fill:#771f25}
+.ubi-pin{font:700 12.5px var(--serif);fill:#fff8e8;text-anchor:middle}
+.ubi-pin-sub{font:700 6.4px var(--sans);fill:#f1d9cf;text-anchor:middle}
+.ubi-n{font:800 8px var(--sans);fill:#675748;text-anchor:middle}
+.ubi-leyenda{display:grid;gap:8px;margin:14px 0 0}
+.ubi-leyenda p{display:flex;align-items:center;gap:10px;margin:0;font-size:14px;line-height:1.35}
+.ubi-dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--wine)}
+.ubi-dot-zona{background:#771f2514;border:1.5px dashed #771f2599}
+.ubi-acciones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.ubi-btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 10px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:14px;font-weight:800;text-align:center}
+.ubi-btn:hover{background:var(--ink);color:#fff8e8}
+.ubi-nota{margin:12px 0 0;font-size:12px;color:var(--muted)}
+
+.ubi-ref{font:700 7px var(--sans);fill:#675748}
+.ubi-ref-suave{fill:#9a8a76;font-weight:600}
+.ubi-pueblo{font:italic 700 10.5px var(--serif);fill:#8a7a69}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sent-ref{margin:0 0 10px;padding:12px 14px;border:1px solid var(--hair);border-radius:12px;color:var(--ink);font-size:14px;line-height:1.45}
+.sent-ref b{color:var(--wine)}
 </style>
 </head>
 <body>
@@ -153,6 +188,50 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 <article class="pizza"><span class="num" aria-hidden="true">03</span><div class="item-detail"><div><h3>Jamón y queso</h3></div></div><div class="direct"><a aria-label="Pedir Jamón y queso de 4 porciones por WhatsApp" href="https://wa.me/573005041533?text=Hola%2C%20Serena%20di%20Mare.%20Quiero%20pedir%20una%20pizza%20Jam%C3%B3n%20y%20queso%20peque%C3%B1a%20de%204%20porciones.%20%C2%BFMe%20confirman%20disponibilidad%3F">Pequeña<br>4 porc.</a><a aria-label="Pedir Jamón y queso de 8 porciones por WhatsApp" href="https://wa.me/573005041533?text=Hola%2C%20Serena%20di%20Mare.%20Quiero%20pedir%20una%20pizza%20Jam%C3%B3n%20y%20queso%20mediana%20de%208%20porciones.%20%C2%BFMe%20confirman%20disponibilidad%3F">Mediana<br>8 porc.</a></div></article>
 <article class="pizza"><span class="num" aria-hidden="true">04</span><div class="item-detail"><div><h3>Pollo y maíz</h3></div></div><div class="direct"><a aria-label="Pedir Pollo y maíz de 4 porciones por WhatsApp" href="https://wa.me/573005041533?text=Hola%2C%20Serena%20di%20Mare.%20Quiero%20pedir%20una%20pizza%20Pollo%20y%20ma%C3%ADz%20peque%C3%B1a%20de%204%20porciones.%20%C2%BFMe%20confirman%20disponibilidad%3F">Pequeña<br>4 porc.</a><a aria-label="Pedir Pollo y maíz de 8 porciones por WhatsApp" href="https://wa.me/573005041533?text=Hola%2C%20Serena%20di%20Mare.%20Quiero%20pedir%20una%20pizza%20Pollo%20y%20ma%C3%ADz%20mediana%20de%208%20porciones.%20%C2%BFMe%20confirman%20disponibilidad%3F">Mediana<br>8 porc.</a></div></article>
 </section>
+<section class="ubicacion" id="ubicacion" aria-labelledby="ubicacionTitulo">
+<p class="ubi-eyebrow">Dónde estamos</p>
+<h2 id="ubicacionTitulo">Botánika, Serena del Mar</h2>
+<figure class="ubi-mapa">
+<div class="ubi-scroll" tabindex="0" aria-label="Mapa, desliza para ver más"><svg viewBox="0 0 382.9 237.2" role="img" aria-labelledby="mapaTitulo mapaDesc">
+<title id="mapaTitulo">Mapa ilustrado de la ubicación de Serena di Mare</title>
+<desc id="mapaDesc">Serena di Mare está en el conjunto Botánika, sobre la vía a Manzanillo del Mar, entre Inawa y Capriella. Cerca están Morros Park, el Hotel Estelar Playa Manzanillo, Le Perle, Barceloneta, Barcelona de Indias, Maremagna y el C. C. Las Ramblas, junto al Anillo Vial.</desc>
+<defs><pattern id="ubiOlas" width="9" height="5" patternUnits="userSpaceOnUse"><path d="M0 3.2 q2.25 -2 4.5 0 t4.5 0" fill="none" stroke="#a9bcb7" stroke-width=".55"/></pattern></defs>
+<rect width="382.9" height="237.2" fill="#f8f2e5"/>
+<path d="M0.0 0.0 L27.0 0.0 L22.4 36.0 L17.0 76.0 L10.0 120.0 L2.0 164.0 L-8.0 200.0 L-18.0 237.2 L0.0 237.2 Z" fill="#dce5e1"/><path d="M0.0 0.0 L27.0 0.0 L22.4 36.0 L17.0 76.0 L10.0 120.0 L2.0 164.0 L-8.0 200.0 L-18.0 237.2 L0.0 237.2 Z" fill="url(#ubiOlas)" opacity=".55"/>
+<path d="M27.0 0.0 C26.2 6.0 24.1 23.3 22.4 36.0 C20.7 48.7 19.1 62.0 17.0 76.0 C14.9 90.0 12.5 105.3 10.0 120.0 C7.5 134.7 5.0 150.7 2.0 164.0 C-1.0 177.3 -4.7 187.8 -8.0 200.0 C-11.3 212.2 -16.3 231.0 -18.0 237.2" fill="none" stroke="#c9b9a1" stroke-width=".7"/>
+<g fill="#e3ebe7" stroke="#cfdcd6" stroke-width=".5"><path d="M228.3 100.0 L248.5 97.6 L272.0 99.6 L293.8 104.0 L303.9 112.0 L287.1 117.0 L263.6 112.0 L238.4 109.6 Z"/><path d="M268.6 30.0 L277.0 24.0 L280.4 34.0 L270.3 56.0 L265.3 52.0 Z"/><path d="M261.9 66.0 L272.0 62.0 L273.7 84.0 L265.3 96.0 L260.2 92.0 Z"/><path d="M209.8 180.0 L248.5 181.0 L253.5 200.0 L241.8 216.0 L238.4 237.2 L214.9 237.2 L208.2 210.0 Z"/><path d="M298.9 186.0 L339.2 180.0 L369.4 192.0 L385.6 208.0 L385.6 237.2 L352.6 237.2 L322.4 212.0 L302.2 206.0 Z"/><path d="M172.0 82.0 L177.1 79.6 L178.1 85.0 L173.3 87.0 Z"/><path d="M44.0 120.0 L54.0 112.0 L52.0 140.0 L36.0 164.0 L30.0 160.0 Z"/></g>
+<path d="M16.0 80.0 C24.0 79.8 42.1 78.0 64.0 79.0 C85.9 80.0 133.5 73.8 147.7 86.0 C161.9 98.2 155.6 136.3 149.4 152.0 C143.1 167.7 126.6 174.7 110.0 180.0 C93.4 185.3 66.7 184.7 50.0 184.0 C33.3 183.3 15.7 193.3 10.0 176.0 C4.3 158.7 15.0 96.0 16.0 80.0" fill="#771f25" fill-opacity=".05" stroke="#771f25" stroke-opacity=".42" stroke-width=".9" stroke-dasharray="3 3"/>
+<g fill="#efe4d1" stroke="#e0cfb5" stroke-width=".6"><path d="M34.0 39.0 L90.0 38.0 L92.0 60.0 L36.0 61.0 Z"/><path d="M20.0 86.0 L54.0 88.0 L52.0 112.0 L18.0 114.0 Z"/><path d="M16.0 116.0 L42.0 115.0 L36.0 160.0 L8.0 162.0 Z"/><path d="M54.0 120.0 L90.0 124.0 L82.0 152.0 L50.0 168.0 L42.0 166.0 Z"/><path d="M113.0 100.0 L138.0 99.0 L137.6 121.0 L111.0 121.6 Z"/><path d="M103.6 145.6 L136.0 144.4 L131.0 166.0 L94.0 168.0 Z"/><path d="M191.4 70.0 L208.2 66.0 L216.6 78.0 L211.5 104.0 L194.7 100.0 Z"/><path d="M213.2 15.0 L253.5 10.0 L261.9 94.0 L221.6 100.0 Z"/><path d="M268.6 8.0 L327.4 20.0 L314.0 98.0 L268.6 84.0 L282.1 40.0 Z"/><path d="M238.4 115.0 L280.4 115.0 L281.2 122.4 L238.4 123.6 Z"/><path d="M303.9 122.0 L362.7 120.0 L362.7 168.0 L295.5 176.0 Z"/><path d="M290.5 178.0 L356.0 176.0 L359.4 200.0 L288.8 202.0 Z"/><path d="M309.0 218.0 L382.9 216.0 L382.9 237.2 L305.6 237.2 Z"/><path d="M193.0 222.0 L231.7 220.0 L231.7 237.2 L191.4 237.2 Z"/></g>
+<g fill="none" stroke="#d6c7b0" stroke-width="1.1" stroke-linecap="round"><path d="M110.0 46.0 C110.1 54.1 110.7 86.7 110.8 94.8"/><path d="M36.0 62.0 C54.3 63.2 127.7 67.8 146.0 69.0"/><path d="M162.0 0.0 C162.4 8.3 163.5 36.0 164.5 50.0 C165.5 64.0 167.3 78.3 167.8 84.0"/><path d="M337.5 120.0 C332.2 139.5 310.9 217.7 305.6 237.2"/></g>
+<path d="M339.2 0.0 C335.3 10.7 322.4 44.0 315.7 64.0 C309.0 84.0 303.4 100.7 298.9 120.0 C294.4 139.3 291.6 160.5 288.8 180.0 C286.0 199.5 283.2 227.7 282.1 237.2" fill="none" stroke="#c9b9a1" stroke-width="4.6" stroke-linecap="round"/><path d="M339.2 0.0 C335.3 10.7 322.4 44.0 315.7 64.0 C309.0 84.0 303.4 100.7 298.9 120.0 C294.4 139.3 291.6 160.5 288.8 180.0 C286.0 199.5 283.2 227.7 282.1 237.2" fill="none" stroke="#f8f2e5" stroke-width="1.6"/>
+<path d="M297.2 126.4 C301.4 125.3 313.7 121.6 322.4 120.0 C331.1 118.4 339.2 117.1 349.3 117.0 C359.4 116.9 377.3 119.2 382.9 119.6" fill="none" stroke="#a59682" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M111.0 95.6 C110.5 98.3 110.0 104.9 108.0 112.0 C106.0 119.1 104.0 130.5 99.0 138.0 C94.0 145.5 85.2 150.7 78.0 157.0 C70.8 163.3 59.7 172.8 56.0 176.0" fill="none" stroke="#675748" stroke-width="1.5" stroke-linecap="round"/>
+<path id="viaMar" d="M16.0 94.0 C24.3 93.8 50.2 92.5 66.0 92.6 C81.8 92.7 97.4 95.1 111.0 94.8 C124.6 94.5 138.3 92.5 147.7 91.0 C157.0 89.5 162.0 85.2 167.0 85.6 C172.0 86.0 173.0 90.6 177.9 93.2 C182.8 95.8 190.7 96.4 196.4 101.0 C202.1 105.6 206.8 116.8 212.4 121.0 C218.0 125.2 222.3 126.4 230.0 126.4 C237.7 126.4 249.0 121.9 258.6 120.8 C268.1 119.7 280.7 119.1 287.1 120.0 C293.6 120.9 295.5 125.3 297.2 126.4" fill="none" stroke="#675748" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M110.0 123.6 L139.0 122.4 L137.0 142.4 L105.0 143.6 Z" fill="#771f25" fill-opacity=".9"/>
+<text x="63.0" y="47.6" class="ubi-ref" text-anchor="middle"><tspan x="63.0">Hotel Estelar</tspan><tspan x="63.0" dy="1.15em">Playa Manzanillo</tspan></text><text x="36.0" y="101.0" class="ubi-ref" text-anchor="middle">Morros Park</text><text x="42.0" y="140.0" class="ubi-pueblo" text-anchor="middle"><tspan x="42.0">Manzanillo</tspan><tspan x="42.0" dy="1.15em">del Mar</tspan></text><text x="125.0" y="111.6" class="ubi-ref" text-anchor="middle">Inawa</text><text x="117.0" y="158.0" class="ubi-ref" text-anchor="middle">Capriella</text><text x="204.8" y="84.0" class="ubi-ref" text-anchor="middle"><tspan x="204.8">Le Perle</tspan><tspan x="204.8" dy="1.15em">Prado Verde</tspan></text><text x="238.4" y="36.0" class="ubi-ref" text-anchor="middle">Barceloneta</text><text x="290.5" y="60.0" class="ubi-ref" text-anchor="middle"><tspan x="290.5">Barcelona</tspan><tspan x="290.5" dy="1.15em">de Indias</tspan></text><text x="260.2" y="120.0" class="ubi-ref" text-anchor="middle">Maremagna</text><text x="334.2" y="144.0" class="ubi-ref ubi-ref-suave" text-anchor="middle"><tspan x="334.2">Batallón Infantería</tspan><tspan x="334.2" dy="1.15em">de Marina</tspan></text><text x="324.1" y="188.0" class="ubi-ref" text-anchor="middle"><tspan x="324.1">Conjunto</tspan><tspan x="324.1" dy="1.15em">Zinnia</tspan></text><text x="345.9" y="226.0" class="ubi-ref ubi-ref-suave" text-anchor="middle"><tspan x="345.9">Centro Hospitalario</tspan><tspan x="345.9" dy="1.15em">Serena del Mar</tspan></text><text x="212.4" y="230.0" class="ubi-ref" text-anchor="middle">Altozano</text>
+<text x="12.8" y="60.0" class="ubi-mar" text-anchor="middle" transform="rotate(-84 12.8 60.0)">MAR CARIBE</text>
+<text class="ubi-via"><textPath href="#viaMar" startOffset="21%" text-anchor="middle">Vía al Mar</textPath></text>
+<text x="324.9" y="30.0" class="ubi-via ubi-via-fuerte" text-anchor="middle" transform="rotate(-66 324.9 30.0)">Anillo Vial · 90A</text>
+<g><circle cx="291.3" cy="125.6" r="3.2" fill="#f8f2e5" stroke="#675748" stroke-width="1"/><circle cx="291.3" cy="125.6" r="1.2" fill="#675748"/></g>
+<path d="M291.3 122.2 L284.1 97.0" stroke="#a59682" stroke-width=".5"/>
+<rect x="256.1" y="86.0" width="52" height="11" rx="5.5" fill="#f8f2e5" stroke="#a59682" stroke-width=".5"/><text x="282.1" y="94.0" class="ubi-lugar" text-anchor="middle">C. C. Las Ramblas</text>
+<g transform="translate(122.4 133.0)"><circle r="11" fill="#771f25" fill-opacity=".13"/><path d="M0 3.6 C-5.4 -2.4 -7.2 -5.4 -7.2 -8.4 A7.2 7.2 0 1 1 7.2 -8.4 C7.2 -5.4 5.4 -2.4 0 3.6 Z" fill="#771f25" stroke="#fff8e8" stroke-width=".9"/><circle cy="-8.4" r="2.7" fill="#fff8e8"/></g>
+<path d="M128.4 129.0 L149.8 141.0" stroke="#771f25" stroke-width=".7"/>
+<g transform="translate(149.8 141.0)"><rect x="0" y="-13" width="78" height="29" rx="1.5" fill="#771f25"/><text x="39" y="-1" class="ubi-pin">Botánika</text><text x="39" y="10" class="ubi-pin-sub">Serena di Mare · Pick Up</text></g>
+<text x="82.0" y="192.0" class="ubi-zona-txt" text-anchor="middle">Zona Manzanillo · domicilio $5.000</text>
+<g transform="translate(177.1 220.0)"><path d="M0 -9 L3.6 3 L0 .8 L-3.6 3 Z" fill="#675748"/><text y="11" class="ubi-n">N</text></g>
+</svg></div>
+<figcaption class="ubi-desliza" aria-hidden="true">Desliza para ver Las Ramblas →</figcaption></figure>
+<div class="ubi-leyenda">
+<p><span class="ubi-dot"></span><span><b>Pick Up y entrega gratis</b> en Botánika</span></p>
+<p><span class="ubi-dot ubi-dot-zona"></span><span><b>Domicilio $5.000</b> a conjuntos de Zona Manzanillo</span></p>
+</div>
+<div class="ubi-acciones">
+<a class="ubi-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Botanika%20Serena%20del%20Mar%20Cartagena" target="_blank" rel="noopener">Abrir en Google Maps</a>
+<a class="ubi-btn" href="https://waze.com/ul?q=Botanika%20Serena%20del%20Mar%20Cartagena&amp;navigate=yes" target="_blank" rel="noopener">Abrir en Waze</a>
+</div>
+<p class="ubi-nota">El punto exacto de recogida te lo enviamos por WhatsApp al confirmar tu pedido.</p>
+</section>
 <div class="foot"><span>Precios en pesos colombianos.</span><span>Entrega gratis en Botánika · Domicilios Zona Manzanillo: $5.000 por pedido.</span></div>
 </main>
 <div class="dock"><div class="wrap"><div class="dock-summary js-only"><span id="count">0 pizzas</span><strong id="subtotal">$0</strong></div><button class="checkout js-only" id="review" type="button" disabled>Ver pedido <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12h15m-6-5.5 6 5.5-6 5.5"/></svg></button><span class="fallback-only">Serena di Mare</span><a class="checkout fallback-only" href="https://wa.me/573005041533">Pedir por WhatsApp <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.5a7.8 7.8 0 0 1-8 7.5 9 9 0 0 1-3.1-.6L5 20l.9-3.5A7.2 7.2 0 0 1 4 11.5 7.8 7.8 0 0 1 12 4a7.8 7.8 0 0 1 8 7.5Z"/><path d="M8.5 11.5h6.7m-2.6-2.4 2.6 2.4-2.6 2.4"/></svg></a></div></div>
@@ -166,14 +245,14 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 <label><input type="radio" name="method" value="botanika"><span>Entrega en Botánika<small>Dentro del conjunto</small></span><strong>Gratis</strong></label>
 <label><input type="radio" name="method" value="domicilio"><span>A domicilio<small>Otros conjuntos de Zona Manzanillo</small></span><strong>$5.000</strong></label>
 </fieldset>
-<label class="form-field" for="customerName">Tu nombre<input id="customerName" name="customerName" autocomplete="given-name" placeholder="Ej. Camila" maxlength="80" required></label>
+<label class="form-field" for="customerName">Tu nombre<input id="customerName" name="customerName" autocomplete="given-name" placeholder="Ej. Camila" maxlength="80" required></label><label class="form-field" for="customerPhone">Celular (WhatsApp)<input id="customerPhone" name="customerPhone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Ej. 300 123 4567" maxlength="16" required></label><label class="hp" aria-hidden="true">No llenar<input id="website" name="website" tabindex="-1" autocomplete="off"></label>
 <div id="deliveryFields" class="delivery-grid" hidden><label class="form-field full" id="communityField" for="community">Conjunto residencial<input id="community" name="community" placeholder="Nombre del conjunto" maxlength="100" disabled></label><label class="form-field" for="tower">Torre<input id="tower" name="tower" placeholder="Ej. 2 o N/A" maxlength="40" disabled></label><label class="form-field" for="apartment">Apartamento o casa<input id="apartment" name="apartment" placeholder="Ej. 403" maxlength="40" disabled></label></div>
 <fieldset class="method"><legend>¿Cómo vas a pagar?</legend><label><input type="radio" name="payMethod" value="Transferencia" required> Transferencia</label><label><input type="radio" name="payMethod" value="Efectivo" required> Efectivo</label></fieldset>
 <label class="form-field" for="notes">Observaciones (opcional)<textarea id="notes" name="notes" placeholder="Indicaciones de entrega u otras observaciones" maxlength="250" rows="2"></textarea></label>
 <div class="delivery-summary" aria-live="polite"><div><span>Subtotal de pizzas</span><span id="finalSubtotal">$0</span></div><div><span id="feeLabel">Recogida</span><span id="deliveryFee">Gratis</span></div><div class="grand-total"><strong>Total a pagar</strong><strong id="grandTotal">$0</strong></div></div>
 <p class="hint" id="hint">Confirma disponibilidad y horario de recogida por WhatsApp.</p>
 <div class="payment" id="payment" hidden><strong>Transferencia</strong><p class="hint">Primero confirma disponibilidad y total por WhatsApp.</p><code id="payKey"></code><br><button class="copy" id="copy" type="button">Copiar llave</button><span id="copyStatus" role="status"></span></div>
-<div class="receipt-actions"><p class="order-status-note" id="orderClosed" hidden>Estamos cerrados. Puedes enviarnos tu pedido, pero quedará pendiente de confirmación por WhatsApp.</p><button class="primary" id="send" type="submit" disabled>Enviar pedido por WhatsApp <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.5a7.8 7.8 0 0 1-8 7.5 9 9 0 0 1-3.1-.6L5 20l.9-3.5A7.2 7.2 0 0 1 4 11.5 7.8 7.8 0 0 1 12 4a7.8 7.8 0 0 1 8 7.5Z"/><path d="M8.5 11.5h6.7m-2.6-2.4 2.6 2.4-2.6 2.4"/></svg></button>
+<div class="receipt-actions"><p class="sent-ref" id="sentRef" role="status" hidden></p><p class="order-status-note" id="orderClosed" hidden>Estamos cerrados. Puedes enviarnos tu pedido, pero quedará pendiente de confirmación por WhatsApp.</p><button class="primary" id="send" type="submit" disabled>Enviar pedido por WhatsApp <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.5a7.8 7.8 0 0 1-8 7.5 9 9 0 0 1-3.1-.6L5 20l.9-3.5A7.2 7.2 0 0 1 4 11.5 7.8 7.8 0 0 1 12 4a7.8 7.8 0 0 1 8 7.5Z"/><path d="M8.5 11.5h6.7m-2.6-2.4 2.6 2.4-2.6 2.4"/></svg></button>
 <p class="hint">Se abrirá WhatsApp con tu pedido y tus datos. Toca Enviar y espera nuestra confirmación.</p>
 <button class="continue" type="button" id="continue">Seguir agregando pizzas</button></div></form>
 </div></dialog>
@@ -235,7 +314,7 @@ const byId=id=>document.getElementById(id);
 let size=8, method="recogida";
 const CART_KEY="sdm.cart.v6", CART_TTL=24*60*60*1000;
 function restoreCart(){try{const saved=JSON.parse(localStorage.getItem(CART_KEY)||"null");if(!saved||!Number.isFinite(saved.savedAt)||Date.now()-saved.savedAt>=CART_TTL||saved.savedAt>Date.now()||!Array.isArray(saved.lines)){localStorage.removeItem(CART_KEY);return;}for(const l of saved.lines){if(!l||typeof l.id!=="string"||!Number.isInteger(l.qty)||l.qty<1||l.qty>99||![4,8].includes(l.size)||!itemInfo(l.id))continue;cartChange(l.id,l.size,l.qty);}if([4,8].includes(saved.size))size=saved.size;}catch{}}
-function saveCart(){try{if(!cart.size){localStorage.removeItem(CART_KEY);return;}localStorage.setItem(CART_KEY,JSON.stringify({savedAt:Date.now(),size,lines:linesFor(cart).map(({id,size,qty})=>({id,size,qty}))}));}catch{}}
+function saveCart(){const sr=document.getElementById("sentRef");if(sr)sr.hidden=true;try{if(!cart.size){localStorage.removeItem(CART_KEY);return;}localStorage.setItem(CART_KEY,JSON.stringify({savedAt:Date.now(),size,lines:linesFor(cart).map(({id,size,qty})=>({id,size,qty}))}));}catch{}}
 const DELIVERY_FEE=5000;
 const deliveryFee=m=>m==="domicilio"?DELIVERY_FEE:0;
 const methodLabel=m=>m==="domicilio"?"A domicilio – Zona Manzanillo":m==="botanika"?"Entrega dentro de Botánika":"Recoger en Botánika";
@@ -253,8 +332,31 @@ function cartChange(id,s,delta){const info=itemInfo(id);if(!info||!Object.protot
 function whatsapp(lines,m,details){
  if(!lines.length)return "";
  const shipping=m!=="recogida", fee=deliveryFee(m);
- const message=["¡Hola, Serena di Mare! Quiero hacer este pedido:","",...lines.map(l=>l.qty+" × "+l.name+" ("+sizeLabel(l.size)+") — "+money(l.qty*PRICES[l.size])),"","Subtotal de pizzas: "+money(subtotal(lines)),"Entrega: "+(fee?money(fee):"Gratis"),"Total a pagar: "+money(subtotal(lines)+fee),"","Modalidad: "+methodLabel(m),"Nombre: "+details.name,...(shipping?["Conjunto: "+(m==="botanika"?"Botánika":details.community),"Torre: "+details.tower,"Apartamento o casa: "+details.apartment]:[]),"Método de pago: "+details.pay,...(details.notes?["Observaciones: "+details.notes]:[]),...(!isServiceOpen()?["Pedido enviado fuera del horario; pendiente de confirmación."]:[]),"",shipping?"¿Me confirman disponibilidad y tiempo de entrega?":"¿Me confirman disponibilidad y hora para recoger?"].join("\n");
+ const total=subtotal(lines)+fee,donde=[details.tower&&details.tower!=="N/A"?"torre "+details.tower:"",details.apartment?"apto "+details.apartment:""].filter(Boolean).join(", ");
+ const message=["¡Hola, Serena di Mare! Soy "+details.name+" y quiero pedir:","",...lines.map(l=>"• "+l.qty+" "+l.name+" · "+SIZE_NAMES[l.size].toLowerCase()+(l.qty>1?"s":"")),"",
+  "Total: "+money(total)+(fee?" (incluye domicilio)":""),
+  m==="recogida"?"Paso a recoger a Botánika":m==="botanika"?"Entrega en Botánika: "+donde:"Domicilio: "+details.community+(donde?", "+donde:""),
+  "Pago: "+details.pay.toLowerCase(),...(details.notes?["Nota: "+details.notes]:[]),"",
+  "Pedido #"+details.ref+(!isServiceOpen()?" · lo envío fuera del horario":"")].join("\n");
  return "https://wa.me/"+WA+"?text="+encodeURIComponent(message);
+}
+/* Pedido al OS: la carta nunca espera respuesta; WhatsApp se abre igual aunque falle la red. */
+const OS_URL="https://script.google.com/macros/s/AKfycbytOwQdceokBYKlxL0SQEPzYUVzD0b-u1SliJ0-c1p7ldgAG9x569xS_VqiReXgtWeZ/exec";
+const REF_ABC="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function phoneDigits(v){let d=String(v||"").replace(/\D/g,"");if(d.length===12&&d.startsWith("57"))d=d.slice(2);return /^3\d{9}$/.test(d)?d:"";}
+function randomRef(){const b=new Uint8Array(5);crypto.getRandomValues(b);return [...b].map(x=>REF_ABC[x%REF_ABC.length]).join("");}
+let lastSent=null;
+function orderRef(lines,m,d,phone){
+ // El mismo pedido enviado dos veces conserva su referencia y no se duplica en el OS.
+ const sig=JSON.stringify([lines.map(l=>[l.id,l.size,l.qty]),m,d.name,d.community,d.tower,d.apartment,d.pay,d.notes,phone]);
+ if(lastSent&&lastSent.sig===sig)return lastSent;
+ const ref=randomRef();lastSent={sig,ref,key:"web-"+ref+"-"+Date.now().toString(36)};return lastSent;
+}
+function sendToOS(pedido){
+ try{const body=JSON.stringify({accion:"solicitud",pedido});
+  if(window.fetch)fetch(OS_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body}).catch(()=>{});
+  else if(navigator.sendBeacon)navigator.sendBeacon(OS_URL,new Blob([body],{type:"text/plain"}));
+ }catch(e){}
 }
 function make(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
 function uiIcon(name){
@@ -357,13 +459,18 @@ function connect(){
  updateDelivery();
  byId("clearCart").addEventListener("click",()=>{if(!window.confirm("¿Quieres vaciar tu carrito?"))return;cart.clear();saveCart();refresh();byId("receipt").close();});
  const form=byId("orderForm");
- for(const id of ["customerName","community","tower","apartment"]){const field=byId(id);field.addEventListener("input",()=>field.setCustomValidity(""));}
+ for(const id of ["customerName","customerPhone","community","tower","apartment"]){const field=byId(id);field.addEventListener("input",()=>field.setCustomValidity(""));}
  form.addEventListener("submit",event=>{event.preventDefault();const lines=linesFor(cart);if(!lines.length)return;
   const ids=method==="domicilio"?["customerName","community","tower","apartment"]:method==="botanika"?["customerName","tower","apartment"]:["customerName"];
   for(const id of ids){const field=byId(id);if(!field.value.trim()){field.setCustomValidity("Completa este campo, por favor.");field.reportValidity();return;}}
+  const phone=phoneDigits(byId("customerPhone").value);if(!phone){const field=byId("customerPhone");field.setCustomValidity("Escribe tu celular de 10 dígitos, empieza por 3.");field.reportValidity();return;}
   if(method==="domicilio"&&byId("community").value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z]/g,"").match(/botanika|botanica/)){const field=byId("community");field.setCustomValidity("Para Botánika, selecciona Entrega en Botánika (gratis).");field.reportValidity();return;}
   const details={name:byId("customerName").value.trim(),community:method==="botanika"?"Botánika":byId("community").value.trim(),tower:byId("tower").value.trim(),apartment:byId("apartment").value.trim(),pay:form.querySelector('[name="payMethod"]:checked').value,notes:byId("notes").value.trim()};
-  const target=whatsapp(lines,method,details);if(target){const a=document.createElement("a");a.href=target;a.target="_blank";a.rel="noopener noreferrer";document.body.append(a);a.click();a.remove();}
+  const sent=orderRef(lines,method,details,phone);details.ref=sent.ref;
+  const target=whatsapp(lines,method,details);if(!target)return;
+  sendToOS({ref:sent.ref,idem_key:sent.key,nombre:details.name,celular:phone,method,conjunto:details.community,torre:details.tower,apto:details.apartment,pago:details.pay,notas:details.notes,website:byId("website").value,lines:lines.map(l=>({id:l.id,size:l.size,qty:l.qty}))});
+  const a=document.createElement("a");a.href=target;a.target="_blank";a.rel="noopener noreferrer";document.body.append(a);a.click();a.remove();
+  const box=byId("sentRef");box.replaceChildren("Tu pedido es el ",make("b","","#"+sent.ref),". Abrimos WhatsApp con el mensaje listo: solo toca Enviar. Te confirmamos por ahí.");box.hidden=false;
  });
  byId("review").addEventListener("click",()=>{byId("receipt").showModal();});
  byId("close").addEventListener("click",()=>byId("receipt").close());
