@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Serena di Mare Web V7.1 · franja vinotinto arriba, un solo botón "Pedir ahora" y WhatsApp flotante · base V7.0 · el menú pasa a ser la página principal, con Cómo llegar (mapa ilustrado, Google Maps y Waze) · base Menú V2.1 · foto de la pizza en "Arma tu pizza" según sabor, tamaño y mitad y mitad · base V2.0 · una pantalla y pedido en dos toques · el pedido llega al OS como "Por confirmar" (idem_key "menu-…" para medir frente a la carta) · serenadimare.com/menu -->
+<!-- Serena di Mare Web V7.2 · pedido guiado en 3 pasos (tamaño, sabor, entera o mitad y mitad) en la portada y en "Arma tu pizza" · base V7.1 · franja vinotinto arriba, un solo botón "Pedir ahora" y WhatsApp flotante · base V7.0 · el menú pasa a ser la página principal, con Cómo llegar (mapa ilustrado, Google Maps y Waze) · base Menú V2.1 · foto de la pizza en "Arma tu pizza" según sabor, tamaño y mitad y mitad · base V2.0 · una pantalla y pedido en dos toques · el pedido llega al OS como "Por confirmar" (idem_key "menu-…" para medir frente a la carta) · serenadimare.com/menu -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -26,7 +26,7 @@
 :root{--wine:#771f25;--wine2:#5e151a;--cafe:#231c17;--light:#fff8e8;--cream:#f4e4c6;--sand:#c9b9a1;
 --serif:"Cormorant Garamond","Palatino Linotype",Palatino,serif;--sans:Manrope,"Avenir Next",Arial,sans-serif;
 font-size:clamp(11.5px,min(3.95vw,1.82svh),17px)}
-*{box-sizing:border-box}
+*{box-sizing:border-box}[hidden]{display:none!important}
 html,body{margin:0;background:var(--wine2)}html{scroll-behavior:smooth}
 body{color:var(--light);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 .menu{position:relative;background:var(--wine2);height:100vh;height:100svh;max-width:34rem;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;
@@ -44,21 +44,31 @@ body{color:var(--light);font-family:var(--sans);-webkit-font-smoothing:antialias
 .eyebrow{margin:0;font:800 .66rem/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--cream)}
 h1{margin:.2rem 0 0;font:700 3.25rem/.9 var(--serif);letter-spacing:-.05em}
 h1 em{font-weight:600}
-.slogan{margin:.35rem 0 0;font:italic 600 1.2rem/1.2 var(--serif);color:var(--cream)}
-.precios{display:grid;grid-template-columns:1fr 1fr;margin-top:1.1rem;border-block:1px solid #fff8e84d}
-.precio{padding:.75rem 0 .7rem}
-.precio+.precio{padding-left:1.2rem;border-left:1px solid #fff8e84d}
+.slogan{margin:.3rem 0 .15rem;font:italic 600 1.2rem/1.2 var(--serif);color:var(--cream)}
+.paso{display:flex;align-items:center;gap:.5rem;margin:.95rem 0 .5rem;font:800 .7rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--light)}
+.paso i{display:grid;place-items:center;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--light);color:var(--wine);font:800 .72rem/1 var(--sans);font-style:normal;letter-spacing:0}
+.precios{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.precio{all:unset;box-sizing:border-box;cursor:pointer;padding:.6rem .85rem .55rem;background:#231c17b8;border:1.5px solid #fff8e866;-webkit-tap-highlight-color:transparent}
+.precio[aria-pressed="true"]{background:var(--light);border-color:var(--light);color:var(--wine2)}
+.precio[aria-pressed="true"] small,.precio[aria-pressed="true"] span{color:var(--wine)}
+.precio:focus-visible{outline:2px solid var(--light);outline-offset:2px}
+
 .precio small{display:block;font:800 .66rem/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
-.precio strong{display:block;font:700 2.35rem/1 var(--serif);letter-spacing:-.02em;margin-top:.15rem}
+.precio strong{display:block;font:700 2.1rem/1 var(--serif);letter-spacing:-.02em;margin-top:.1rem}
 .precio span{font-size:.8rem;font-weight:700;color:var(--cream)}
-.sabores{list-style:none;margin:1.05rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;text-align:center}
+.sabores{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;text-align:center}
 .sabores img{display:block;width:3.9rem;height:3.9rem;margin:0 auto .4rem;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px var(--cream),0 6px 14px #0005}
 .sabores span{display:block;font:700 1.02rem/1.02 var(--serif)}
-.mitad{display:flex;align-items:center;gap:.85rem;margin-top:1.05rem;padding:.7rem .9rem;background:var(--light);color:var(--cafe)}
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.modo button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:.4rem .6rem;background:#231c17b8;border:1.5px solid #fff8e866;font:700 1.25rem/1 var(--serif);color:var(--light);-webkit-tap-highlight-color:transparent}
+.modo button[aria-pressed="true"]{background:var(--light);border-color:var(--light);color:var(--wine2)}
+.modo svg{width:1.5rem;height:1.5rem;flex:none}
+.modo-nota{margin:.4rem 0 0;font-size:.74rem;font-weight:600;color:var(--cream)}
+.mitad{display:none}
 .mitad svg{flex:none;width:2.6rem;height:2.6rem}
 .mitad b{display:block;font:700 1.35rem/1 var(--serif);color:var(--wine)}
 .mitad p{margin:.15rem 0 0;font-size:.82rem;line-height:1.35;font-weight:600}
-.entrega{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:.95rem}
+.entrega{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:.85rem;padding-top:.75rem;border-top:1px solid #fff8e84d}
 .entrega small{display:block;font:800 .62rem/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
 .entrega b{display:block;font:700 1.25rem/1.1 var(--serif)}
 .acciones{display:grid;grid-template-columns:1fr;margin-top:1.1rem;padding-right:4rem}
@@ -98,7 +108,8 @@ dialog.hoja[open]{animation:sube .22s ease-out}
 .vista-t strong{display:block;margin-top:6px;font:700 30px/1 var(--serif);color:var(--wine)}
 .pie{position:sticky;bottom:0;margin:14px -20px calc(-18px - env(safe-area-inset-bottom,0px));padding:10px 20px calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(#fff8e800,var(--light) 30%)}
 .pie .go{margin-top:0}
-.lbl{margin:16px 0 8px;font:800 11px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#675748}
+.lbl .num{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:var(--wine);color:var(--light);font:800 12px/1 var(--sans);font-style:normal;letter-spacing:0;vertical-align:middle}
+.lbl{margin:18px 0 8px;font:800 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--wine2)}
 .opc{display:grid;gap:8px}
 .opc.dos{grid-template-columns:1fr 1fr}.opc.cuatro{grid-template-columns:repeat(4,minmax(0,1fr))}
 .op{min-height:52px;padding:8px 10px;border:1px solid var(--sand);background:#fff;color:var(--cafe);font:700 14px/1.2 var(--sans);cursor:pointer;text-align:center}
@@ -191,10 +202,12 @@ dialog.hoja[open]{animation:sube .22s ease-out}
 <h1 id="titulo">Delgada. <em>Crocante.</em></h1>
 <p class="slogan">Felicidad en cada porción.</p>
 
-<div class="precios">
-<div class="precio"><small>Pequeña</small><strong>$25.000</strong><span>4 porciones</span></div>
-<div class="precio"><small>Mediana</small><strong>$35.000</strong><span>8 porciones</span></div>
+<p class="paso"><i>1</i>Elige el tamaño</p>
+<div class="precios" id="pTam">
+<button type="button" class="precio" data-t="4" aria-pressed="false"><small>Pequeña</small><strong>$25.000</strong><span>4 porciones</span></button>
+<button type="button" class="precio" data-t="8" aria-pressed="false"><small>Mediana</small><strong>$35.000</strong><span>8 porciones</span></button>
 </div>
+<p class="paso"><i>2</i>Elige el sabor</p>
 
 <ul class="sabores" aria-label="Sabores">
 <li><button type="button" data-sabor="pepperoni" aria-label="Pedir Pepperoni"><img src="/img/pepperoni-pequena-mini.webp" alt="" width="62" height="62"><span>Pepperoni</span></button></li>
@@ -203,11 +216,11 @@ dialog.hoja[open]{animation:sube .22s ease-out}
 <li><button type="button" data-sabor="pollo-maiz" aria-label="Pedir Pollo y maíz"><img src="/img/pollo-maiz-pequena-mini.webp" alt="" width="62" height="62"><span>Pollo y maíz</span></button></li>
 </ul>
 
-<button type="button" class="mitad" id="abrirMitad">
-<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3a21 21 0 0 0 0 42Z" fill="#771f25"/><path d="M24 3a21 21 0 0 1 0 42Z" fill="#c9b9a1"/><path d="M24 3v42" stroke="#fff8e8" stroke-width="2.5"/></svg>
-<div><b>Mitad y mitad</b><p>Combina dos sabores en cualquier tamaño, al mismo precio.</p></div>
-<span class="mas" aria-hidden="true">Armar</span>
-</button>
+<p class="paso"><i>3</i>¿Entera o mitad y mitad?</p>
+<div class="modo" id="pModo">
+<button type="button" data-mitad="0" aria-pressed="true">Entera</button>
+<button type="button" data-mitad="1" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3a21 21 0 0 0 0 42Z" fill="#771f25"/><path d="M24 3a21 21 0 0 1 0 42Z" fill="#c9b9a1"/><path d="M24 3v42" stroke="#fff8e8" stroke-width="2.5"/></svg>Mitad y mitad</button>
+</div>
 
 <div class="entrega">
 <p style="margin:0"><small>Botánika</small><b>Entrega gratis</b></p>
@@ -217,7 +230,7 @@ dialog.hoja[open]{animation:sube .22s ease-out}
 <div class="acciones">
 <button type="button" class="btn btn-a" id="principal">Pedir ahora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
 </div>
-<p class="tip"><span id="tip">Toca una pizza para pedirla</span> · <a href="#llegar">Cómo llegar ↓</a></p>
+<p class="tip"><span id="tip">Elige tamaño y toca tu sabor</span> · <a href="#llegar">Cómo llegar ↓</a></p>
 </section>
 </main>
 <a class="wa" href="https://wa.me/573005041533?text=Hola%2C%20Serena%20di%20Mare%21" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.7 9.7 0 0 0 3.7 16.9L2.4 21.6l4.8-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1 0-.1-.2-.2-.5-.3Z"/></svg></a>
@@ -281,15 +294,17 @@ dialog.hoja[open]{animation:sube .22s ease-out}
 <div class="foto-p" aria-hidden="true"><img id="fotoA" alt="" width="360" height="360"><img id="fotoB" class="b" alt="" width="360" height="360" hidden><span class="corte" id="corte" hidden></span></div>
 <div class="vista-t"><h3 id="vNombre"></h3><p id="vPorciones"></p><strong id="vPrecio"></strong></div>
 </div>
-<p class="lbl">Tamaño</p>
+<p class="lbl"><i class="num">1</i>Tamaño</p>
 <div class="opc dos" id="tamanos">
 <button type="button" class="op" data-t="4"><b>Pequeña</b><small>4 porciones · $25.000</small></button>
 <button type="button" class="op" data-t="8"><b>Mediana</b><small>8 porciones · $35.000</small></button>
 </div>
-<p class="lbl">Sabor</p>
+<p class="lbl" id="lblSabor"><i class="num">2</i>Sabor</p>
 <div class="opc cuatro" id="saborA"></div>
-<p class="lbl">¿Mitad y mitad? Elige la otra mitad</p>
-<div class="opc dos" id="saborB"></div>
+<p class="lbl"><i class="num">3</i>¿Entera o mitad y mitad?</p>
+<div class="opc dos" id="hModo"><button type="button" class="op" data-mitad="0"><b>Entera</b></button><button type="button" class="op" data-mitad="1"><b>Mitad y mitad</b></button></div>
+<p class="lbl" id="lblB" hidden>Elige la otra mitad</p>
+<div class="opc cuatro" id="saborB" hidden></div>
 <p class="lbl">Cantidad</p>
 <div class="cant"><button type="button" id="menos" aria-label="Una menos">−</button><output id="cantidad" aria-live="polite">1</output><button type="button" id="mas" aria-label="Una más">+</button></div>
 <div class="pie"><button type="button" class="go" id="agregar">Agregar</button></div>
@@ -343,7 +358,7 @@ const $=id=>document.getElementById(id);
 const money=n=>"$"+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
 const nombreDe=id=>PIZZAS.find(p=>p.id===id).name;
 const cart=new Map();
-let arma={t:8,a:"pepperoni",b:"",q:1},modo="",pago="",enviado=null;
+let arma={t:0,a:"pepperoni",mitad:false,b:"",q:1},portada={t:0,mitad:false},modo="",pago="",enviado=null;
 
 function fase(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"America/Bogota",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
  const m=Number(p.find(x=>x.type==="hour").value)*60+Number(p.find(x=>x.type==="minute").value);return m<OPENS?"anticipado":m<CLOSES?"abierto":"cerrado";}
@@ -356,33 +371,42 @@ const subtotal=ls=>ls.reduce((s,l)=>s+l.qty*PRICES[l.size],0);
 const nPizzas=()=>[...cart.values()].reduce((a,b)=>a+b,0);
 
 /* Hoja "Arma tu pizza" */
-function abrirArma(a,b){PIZZAS.forEach(p=>["pequena","mediana"].forEach(t=>{const i=new Image();i.src="/img/"+p.id+"-"+t+"-sq.webp";}));arma={t:arma.t||8,a:a||"pepperoni",b:b||"",q:1};pintarArma();$("arma").showModal();}
+function otraDe(a){return PIZZAS.find(p=>p.id!==a).id;}
+function abrirArma(a){PIZZAS.forEach(p=>["pequena","mediana"].forEach(t=>{const i=new Image();i.src="/img/"+p.id+"-"+t+"-sq.webp";}));
+ const fa=a||"pepperoni";arma={t:portada.t,a:fa,mitad:portada.mitad,b:portada.mitad?otraDe(fa):"",q:1};pintarArma();$("arma").showModal();}
 function boton(cls,attrs,html,onclick){const e=document.createElement("button");e.type="button";e.className=cls;for(const k in attrs)e.setAttribute(k,attrs[k]);e.innerHTML=html;e.onclick=onclick;return e;}
 function pintarArma(){
  $("tamanos").querySelectorAll("[data-t]").forEach(e=>e.setAttribute("aria-pressed",String(Number(e.dataset.t)===arma.t)));
- $("saborA").replaceChildren(...PIZZAS.map(p=>boton("op sab",{"aria-pressed":String(p.id===arma.a)},'<img src="/img/'+p.id+'-pequena-mini.webp" alt="">'+p.name,()=>{arma.a=p.id;if(arma.b===p.id)arma.b="";pintarArma();})));
- $("saborB").replaceChildren(boton("op",{"aria-pressed":String(!arma.b)},"<b>Entera</b><small>Toda "+nombreDe(arma.a)+"</small>",()=>{arma.b="";pintarArma();}),
-  ...PIZZAS.filter(p=>p.id!==arma.a).map(p=>boton("op",{"aria-pressed":String(p.id===arma.b)},"<b>"+p.name+"</b><small>la otra mitad</small>",()=>{arma.b=p.id;pintarArma();})));
- const tam=arma.t===4?"pequena":"mediana";
+ $("lblSabor").lastChild.textContent=arma.mitad?"Primera mitad":"Sabor";
+ $("saborA").replaceChildren(...PIZZAS.map(p=>boton("op sab",{"aria-pressed":String(p.id===arma.a)},'<img src="/img/'+p.id+'-pequena-mini.webp" alt="">'+p.name,()=>{arma.a=p.id;if(arma.b===p.id)arma.b=otraDe(p.id);pintarArma();})));
+ $("hModo").querySelectorAll("[data-mitad]").forEach(e=>e.setAttribute("aria-pressed",String((e.dataset.mitad==="1")===arma.mitad)));
+ $("lblB").hidden=$("saborB").hidden=!arma.mitad;
+ $("saborB").replaceChildren(...PIZZAS.filter(p=>p.id!==arma.a).map(p=>boton("op sab",{"aria-pressed":String(p.id===arma.b)},'<img src="/img/'+p.id+'-pequena-mini.webp" alt="">'+p.name,()=>{arma.b=p.id;pintarArma();})));
+ if(!arma.mitad)arma.b="";const tam=arma.t===4?"pequena":"mediana";
  $("fotoA").src="/img/"+arma.a+"-"+tam+"-sq.webp";
  $("fotoB").hidden=$("corte").hidden=!arma.b;if(arma.b)$("fotoB").src="/img/"+arma.b+"-"+tam+"-sq.webp";
  $("vNombre").textContent=arma.b?nombreDe(arma.a)+" + "+nombreDe(arma.b):nombreDe(arma.a);
- $("vPorciones").textContent=SIZE_NAMES[arma.t]+" · "+arma.t+" porciones"+(arma.b?" · "+arma.t/2+" de cada sabor":"");
- $("vPrecio").textContent=money(PRICES[arma.t]);
+ $("vPorciones").textContent=!arma.t?"Elige el tamaño":SIZE_NAMES[arma.t]+" · "+arma.t+" porciones"+(arma.b?" · "+arma.t/2+" de cada sabor":"");
+ $("vPrecio").textContent=arma.t?money(PRICES[arma.t]):"Desde $25.000";
  $("cantidad").textContent=arma.q;$("menos").disabled=arma.q<=1;
- $("agregar").textContent="Agregar "+(arma.q>1?arma.q+" ":"")+"· "+money(arma.q*PRICES[arma.t]);
+ $("agregar").disabled=!arma.t;$("agregar").textContent=arma.t?"Agregar "+(arma.q>1?arma.q+" ":"")+"· "+money(arma.q*PRICES[arma.t]):"Primero elige el tamaño";
 }
 $("tamanos").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){arma.t=Number(b.dataset.t);pintarArma();}});
+$("hModo").addEventListener("click",e=>{const b=e.target.closest("[data-mitad]");if(b){arma.mitad=b.dataset.mitad==="1";if(arma.mitad&&!arma.b)arma.b=otraDe(arma.a);pintarArma();}});
+/* Portada: pasos 1 y 3 se eligen aquí; el sabor abre "Arma tu pizza" con lo elegido */
+function pintarPortada(){$("pTam").querySelectorAll("[data-t]").forEach(e=>e.setAttribute("aria-pressed",String(Number(e.dataset.t)===portada.t)));
+ $("pModo").querySelectorAll("[data-mitad]").forEach(e=>e.setAttribute("aria-pressed",String((e.dataset.mitad==="1")===portada.mitad)));}
+$("pTam").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){portada.t=Number(b.dataset.t);pintarPortada();}});
+$("pModo").addEventListener("click",e=>{const b=e.target.closest("[data-mitad]");if(b){portada.mitad=b.dataset.mitad==="1";pintarPortada();}});
 $("menos").onclick=()=>{if(arma.q>1){arma.q--;pintarArma();}};
 $("mas").onclick=()=>{if(arma.q<10){arma.q++;pintarArma();}};
 $("agregar").onclick=()=>{const k=idLinea(arma.a,arma.b)+"|"+arma.t;cart.set(k,Math.min(20,(cart.get(k)||0)+arma.q));enviado=null;$("arma").close();pintarBarra();};
-document.querySelectorAll("[data-sabor]").forEach(b=>b.onclick=()=>abrirArma(b.dataset.sabor,""));
-$("abrirMitad").onclick=()=>abrirArma("pepperoni","hawaiana");
+document.querySelectorAll("[data-sabor]").forEach(b=>b.onclick=()=>abrirArma(b.dataset.sabor));
 
 /* Barra inferior */
 function pintarBarra(){const n=nPizzas(),p=$("principal"),tip=$("tip");
  if(n){p.innerHTML="<b>Ver mi pedido · "+n+"</b>&nbsp;<small>"+money(subtotal(lineas()))+"</small>";tip.textContent="Toca otra pizza para sumarla";}
- else{p.innerHTML='Pedir ahora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>';tip.textContent="Toca una pizza para pedirla";}}
+ else{p.innerHTML='Pedir ahora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>';tip.textContent="Elige tamaño y toca tu sabor";}}
 $("principal").onclick=()=>{if(nPizzas())abrirPedido();else abrirArma();};
 
 /* Hoja "Tu pedido" */
