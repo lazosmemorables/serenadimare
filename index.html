@@ -1,138 +1,139 @@
 <!doctype html>
-<!-- Serena di Mare Web V6.7.1 · pedidos anticipados antes de las 6:30 p. m. y enlaces exactos de Google Maps y Waze · base V6.7 · pedido llega al OS como "Por confirmar" con referencia, mensaje de WhatsApp más corto, celular, mapa de Botánika · base V6.6 -->
-<html lang="es-CO">
+<!-- Serena di Mare Web V7.1 · franja vinotinto arriba, un solo botón "Pedir ahora" y WhatsApp flotante · base V7.0 · el menú pasa a ser la página principal, con Cómo llegar (mapa ilustrado, Google Maps y Waze) · base Menú V2.1 · foto de la pizza en "Arma tu pizza" según sabor, tamaño y mitad y mitad · base V2.0 · una pantalla y pedido en dos toques · el pedido llega al OS como "Por confirmar" (idem_key "menu-…" para medir frente a la carta) · serenadimare.com/menu -->
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Serena di Mare · Pizza artesanal en Botánika</title>
+<meta name="description" content="Pizza artesanal, delgada y crocante. Pequeña $25.000 · Mediana $35.000. Mitad y mitad. Entrega gratis en Botánika y domicilio $5.000 en Zona Manzanillo.">
 <meta name="theme-color" content="#771f25">
-<meta name="description" content="Pizza artesanal, delgada y crocante. Pick Up y Delivery en Botánika y Zona Manzanillo, Serena del Mar.">
-<title>La carta · Serena di Mare</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://serenadimare.com/">
+<meta property="og:title" content="Serena di Mare · Pizza artesanal, delgada y crocante">
+<meta property="og:description" content="Pequeña $25.000 · Mediana $35.000. Mitad y mitad al mismo precio. Entrega gratis en Botánika y domicilios en Zona Manzanillo.">
+<link rel="canonical" href="https://serenadimare.com/">
+<meta property="og:image" content="https://serenadimare.com/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Serena di Mare">
-<meta property="og:locale" content="es_CO">
-<meta property="og:url" content="https://serenadimare.com/">
-<meta property="og:title" content="Serena di Mare · Pizza artesanal, delgada y crocante">
-<meta property="og:description" content="Pequeña $25.000 · Mediana $35.000. Entrega gratis en Botánika y domicilios en Zona Manzanillo. Felicidad en cada porción.">
-<meta property="og:image" content="https://serenadimare.com/og-image.jpg">
-<meta property="og:image:secure_url" content="https://serenadimare.com/og-image.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pizza de pepperoni de Serena di Mare, desde $25.000">
-<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="/img/pepperoni.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--paper:#f8f2e5;--ink:#231c17;--muted:#675748;--hair:#c9b9a1;--wine:#771f25;--light:#fff8e8;--serif:"Cormorant Garamond","Palatino Linotype",Palatino,serif;--sans:Manrope,"Avenir Next",Arial,sans-serif}*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:var(--paper);color:var(--ink);font:600 15px/1.45 var(--sans)}button,a{font:inherit}button{cursor:pointer}a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #a7523c;outline-offset:4px}[hidden]{display:none!important}
-.wrap{width:min(100% - 44px,930px);margin-inline:auto}.top,.hero{background:var(--wine);color:var(--light)}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:81px;border-bottom:1px solid #fff8e84d}.logo{display:block;width:113px;height:62px;object-fit:contain}.top small,.eyebrow,.edition{font:800 10px/1.45 var(--sans);letter-spacing:.15em;text-transform:uppercase}.top small{text-align:right}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:18px;align-items:center;padding:28px 0 34px}.hero h1{font:700 clamp(65px,11.3vw,144px)/.72 var(--serif);letter-spacing:-.072em;margin:12px 0 20px}.hero h1 em{display:block;font-weight:600}.hero .eyebrow{margin:0;letter-spacing:.21em}.hero p:last-child{margin:0;font-size:14px}.mark{width:min(100%,225px);justify-self:end;color:#fff8e8}.mark .thin{opacity:.65}.band{border-bottom:1px solid var(--hair)}.band .wrap{display:flex;justify-content:space-between;gap:10px;padding:10px 0}.band span:last-child{text-align:right}
-main{padding:26px 0 112px}.intro{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:13px}.intro h2{margin:0;font:700 clamp(38px,7vw,66px)/.83 var(--serif);letter-spacing:-.045em}.intro small{font-size:12px;color:var(--muted);text-align:right}
-.size{display:flex;margin:0 0 3px;padding:0;border:1px solid var(--ink);min-width:0}.size legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.size label{position:relative;flex:1;min-width:0}.size label+label{border-left:1px solid var(--ink)}.size input{position:absolute;opacity:0;width:1px;height:1px}.size span{display:flex;min-height:52px;align-items:center;justify-content:space-between;padding:9px 12px;gap:5px;cursor:pointer;font-size:13px}.size input:checked+span{background:var(--ink);color:var(--light)}.size input:focus-visible+span{outline:2px solid #b05542;outline-offset:2px;z-index:1;position:relative}.size strong{white-space:nowrap;font-weight:800}.selection{margin:8px 0 12px;font-size:12px;color:var(--muted)}
-.pizza{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:11px;padding:14px 0;border-bottom:1px solid var(--hair)}.pizza:first-child{border-top:1px solid var(--hair)}.num{align-self:start;margin-top:8px;color:var(--wine);font-size:10px;font-weight:800;letter-spacing:.08em}.pizza h3{margin:0;font:700 clamp(29px,5vw,43px)/.94 var(--serif);letter-spacing:-.04em}.pizza p{margin:5px 0 0;color:var(--muted);font-size:12px}.pizza .item-detail{display:flex;gap:12px;align-items:center}.pizza img{width:64px;height:54px;object-fit:cover;flex-shrink:0}.add{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 9px 0 0;border:0;background:none;color:var(--wine);font-size:12px;font-weight:800}.add b{display:grid;place-items:center;border:1px solid currentColor;width:32px;height:32px;font:600 23px/1 var(--serif);transition:background .15s,color .15s}.add:hover b{background:var(--wine);color:var(--light)}.add:active{transform:translateY(1px)}.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 0;color:var(--muted);font-size:12px}
-.dock{position:fixed;inset:auto 0 0;background:var(--ink);color:var(--light);padding:8px 0 max(8px,env(safe-area-inset-bottom));z-index:2}.dock .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}.dock-summary{font-size:12px}.dock-summary strong{display:block;font-size:16px}.checkout,.primary{min-height:46px;border:0;background:var(--wine);color:#fff8e8;text-decoration:none;padding:9px 14px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:800}.checkout{background:#f4e4c6;color:#271a13}.checkout:disabled{opacity:.45;cursor:default}.primary[aria-disabled=true]{opacity:.55;pointer-events:none}
-dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(100%,515px);max-width:100%;max-height:90vh;max-height:90dvh;margin:auto;overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#22130fc0}.receipt{padding:20px 22px calc(18px + env(safe-area-inset-bottom))}.receipt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--ink);padding-bottom:8px}.receipt h2{margin:0;font:700 45px/.9 var(--serif);letter-spacing:-.045em}.close,.qty button,.copy{min-width:44px;min-height:44px;border:1px solid var(--hair);background:transparent;color:var(--ink)}.close{font-size:22px}.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--hair)}.line strong,.line small{display:block}.line small{color:var(--muted);font-size:11px}.line .qty{display:flex;align-items:center;gap:8px}.qty button{font-size:18px}.qty span{min-width:1ch;text-align:center}.total{display:flex;justify-content:space-between;margin:12px 0;font-weight:800}.method{padding:0;margin:12px 0;border:0;display:flex;gap:8px;flex-wrap:wrap}.method legend{margin-bottom:6px;font-weight:800}.method label{border:1px solid var(--hair);padding:9px 9px;display:flex;align-items:center;gap:5px;min-height:44px}.method input{accent-color:var(--wine)}.receipt .primary{width:100%}.hint{font-size:12px;color:var(--muted);margin:6px 0 10px}.payment{padding:10px 0;border-block:1px solid var(--hair);margin-bottom:10px}.payment code{overflow-wrap:anywhere}.copy{margin-top:5px;padding:0 8px}.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:620px){.wrap{width:calc(100% - 32px)}.top .wrap{min-height:64px}.logo{width:94px;height:52px}.hero .wrap{grid-template-columns:minmax(0,1fr) min(22vw,100px);gap:0;padding:22px 0 25px}.hero h1{font-size:clamp(57px,13.8vw,88px);margin:10px 0 17px}.hero p:last-child{font-size:12px}.top small,.eyebrow,.edition{font-size:9px}.mark{align-self:center}.band .wrap{padding:8px 0}.pizza{padding:12px 0;grid-template-columns:18px minmax(0,1fr) auto;gap:7px}.pizza .item-detail{gap:6px}.pizza img{width:48px;height:46px}.add{padding-right:0}.add b{width:32px;height:32px}.intro{gap:8px}.intro small{font-size:11px}dialog{margin:auto 0 0;width:100%}}
-@media(max-width:350px){.hero h1{font-size:53px}.pizza h3{font-size:27px}.add{gap:4px}.size span{padding-inline:7px}}
-.ui-icon{display:block;flex:none}.checkout .ui-icon,.primary .ui-icon{width:21px;height:21px}.add .ui-icon,.qty .ui-icon,.close .ui-icon{width:18px;height:18px}.qty button,.close{display:grid;place-items:center}.direct{display:flex;gap:4px}.direct a{display:grid;place-items:center;min-height:44px;padding:0 5px;color:var(--wine);font-size:11px;font-weight:800;white-space:nowrap;text-underline-offset:3px}.direct a:focus-visible{outline-offset:1px}.js-only{display:none!important}.enhanced .size.js-only{display:flex!important}.enhanced p.js-only,.enhanced .dock-summary.js-only,.enhanced span.js-only{display:block!important}.enhanced small.js-only{display:block!important}.enhanced .checkout.js-only{display:inline-flex!important}.enhanced .fallback-only{display:none!important}
-.hours{border-bottom:1px solid var(--hair);padding:10px 0;color:var(--wine);font-size:12px;text-align:center}.hours strong{font-weight:800}.size .size-copy{display:flex;min-height:0;padding:0;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.15}.size .size-copy b{font-size:14px;font-weight:800}.size .size-copy small{font-size:11px;font-weight:600}.pizza p.pizza-size{margin:5px 0 0;color:var(--wine);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.receipt .continue{display:block;width:100%;border:1px solid var(--hair);background:transparent;color:var(--ink);min-height:44px;font-size:12px;font-weight:800}.direct a{white-space:normal;text-align:center}
-/* Brand header and ordering controls remain visible while scrolling. */
-html{scroll-padding-top:calc(100px + env(safe-area-inset-top,0px));scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
-.top{position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top,0px);box-shadow:0 2px 10px #231c1719}
-.top .wrap{min-height:80px;gap:12px;padding-block:7px;border-bottom:1px solid #fff8e84d}
-.top-info{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;line-height:1.3}
-.top-info strong{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
-.top-info .top-hours{font-size:10px;font-weight:600;color:#efdbc9}
-.top-info .top-time{font-size:12px;font-weight:800;white-space:nowrap}
-.dock{z-index:6;box-shadow:0 -2px 12px #231c1726;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
-main{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
-.receipt{padding-bottom:0}
-.receipt-actions{position:sticky;bottom:0;background:var(--paper);padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--hair);z-index:1}
-@media(max-width:620px){.top .wrap{min-height:76px}.top .logo{width:104px;height:58px}.top-info strong{font-size:10px;letter-spacing:.06em}.top-info .top-time{font-size:11px}}
-@media(max-width:350px){.top .logo{width:91px;height:52px}.top-info strong{font-size:9px}.top-info .top-time{font-size:10px}}
-/* V4 — bienvenida y disponibilidad operativa */
-.top-info{gap:3px}.service-status{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 8px;font:800 10px/1.2 var(--sans);letter-spacing:.025em;white-space:nowrap;color:#fff;background:#8f333a;border:1px solid #ffffff26}.service-status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}.service-status[data-open="true"]{background:#285a40;color:#f0fff4}.service-status[data-open="false"]{background:#922f38;color:#fff1ed}.welcome{width:min(calc(100% - 32px),440px);max-width:440px;margin:auto;border:1px solid #c9b9a1;box-shadow:0 20px 70px #1c100f66;max-height:calc(100dvh - 32px);overflow:auto}.welcome::backdrop{background:#211612ce;backdrop-filter:blur(4px)}.welcome-brand{background:var(--wine);padding:16px 24px 14px;display:grid;place-items:center;border-bottom:1px solid #b49372}.welcome-brand img{width:136px;height:76px;object-fit:contain}.welcome-content{padding:28px 28px 24px;text-align:center}.welcome .welcome-kicker{color:var(--wine);font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px}.welcome h2{font:700 clamp(38px,9vw,49px)/.96 var(--serif);letter-spacing:-.035em;margin:0 0 14px}.welcome .welcome-copy{font-size:14px;line-height:1.65;color:var(--muted);margin:0 0 16px}.welcome-hours{border-block:1px solid var(--hair);padding:12px 0;margin:0 0 16px}.welcome-hours small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:800}.welcome-hours strong{display:block;font:700 27px/1.2 var(--serif);color:var(--wine);margin:3px 0}.welcome-note{font-size:13px;line-height:1.6;margin:0 0 18px}.welcome-closed{font-size:12px;color:var(--wine);background:#771f250b;border:1px solid #771f2528;padding:10px 12px;margin:0 0 16px;line-height:1.5}.welcome .primary{width:100%;min-height:49px;letter-spacing:.035em}.welcome .primary:hover{background:#5e151a}.welcome .welcome-service{margin:12px 0 0;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.order-status-note{font-size:12px;color:var(--wine);margin:0 0 8px;line-height:1.45}html.welcome-active{overflow:hidden}html{scroll-padding-top:calc(112px + env(safe-area-inset-top,0px))}
-@media(max-width:620px){.top .wrap{min-height:88px}.welcome{margin:auto;width:calc(100% - 32px)}.welcome-content{padding:24px 22px 22px}}@media(max-height:590px){.welcome-brand{padding:8px}.welcome-brand img{height:49px}.welcome-content{padding:16px 22px}.welcome h2{font-size:36px}.welcome-hours{margin-bottom:10px;padding:7px 0}.welcome-note,.welcome .welcome-copy{margin-bottom:10px}}
+:root{--wine:#771f25;--wine2:#5e151a;--cafe:#231c17;--light:#fff8e8;--cream:#f4e4c6;--sand:#c9b9a1;
+--serif:"Cormorant Garamond","Palatino Linotype",Palatino,serif;--sans:Manrope,"Avenir Next",Arial,sans-serif;
+font-size:clamp(11.5px,min(3.95vw,1.82svh),17px)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--wine2)}html{scroll-behavior:smooth}
+body{color:var(--light);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.menu{position:relative;background:var(--wine2);height:100vh;height:100svh;max-width:34rem;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;
+ padding:calc(env(safe-area-inset-top,0px) + 1rem) 1.6rem calc(env(safe-area-inset-bottom,0px) + 1.2rem)}
+.foto{position:absolute;inset:0 0 auto;height:56%;background:var(--wine2) url(/img/pepperoni.webp) center top/max(132%,calc(56svh*1.333)) auto no-repeat;z-index:0}
+.foto::after{content:"";position:absolute;inset:0;background:
+ linear-gradient(180deg,#5e151a00 30%,#5e151a00 48%,#5e151acc 80%,var(--wine2) 100%)}
+.menu>:not(.foto){position:relative;z-index:1}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:calc(-1rem - env(safe-area-inset-top,0px)) -1.6rem 0;padding:calc(env(safe-area-inset-top,0px) + .9rem) 1.6rem 1.6rem;background:linear-gradient(180deg,var(--wine) 0%,var(--wine) 58%,#771f25b3 78%,#771f2500 100%)}
+.logo{width:6.6rem;height:4.4rem;object-fit:contain}
+.horario{text-align:right;font:800 .66rem/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--cream)}
+.horario b{color:var(--light)}
+.horario b{display:block;font:italic 600 1.15rem/1.1 var(--serif);letter-spacing:0;text-transform:none}
+.ver{flex:1;min-height:3rem}
+.eyebrow{margin:0;font:800 .66rem/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--cream)}
+h1{margin:.2rem 0 0;font:700 3.25rem/.9 var(--serif);letter-spacing:-.05em}
+h1 em{font-weight:600}
+.slogan{margin:.35rem 0 0;font:italic 600 1.2rem/1.2 var(--serif);color:var(--cream)}
+.precios{display:grid;grid-template-columns:1fr 1fr;margin-top:1.1rem;border-block:1px solid #fff8e84d}
+.precio{padding:.75rem 0 .7rem}
+.precio+.precio{padding-left:1.2rem;border-left:1px solid #fff8e84d}
+.precio small{display:block;font:800 .66rem/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
+.precio strong{display:block;font:700 2.35rem/1 var(--serif);letter-spacing:-.02em;margin-top:.15rem}
+.precio span{font-size:.8rem;font-weight:700;color:var(--cream)}
+.sabores{list-style:none;margin:1.05rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;text-align:center}
+.sabores img{display:block;width:3.9rem;height:3.9rem;margin:0 auto .4rem;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px var(--cream),0 6px 14px #0005}
+.sabores span{display:block;font:700 1.02rem/1.02 var(--serif)}
+.mitad{display:flex;align-items:center;gap:.85rem;margin-top:1.05rem;padding:.7rem .9rem;background:var(--light);color:var(--cafe)}
+.mitad svg{flex:none;width:2.6rem;height:2.6rem}
+.mitad b{display:block;font:700 1.35rem/1 var(--serif);color:var(--wine)}
+.mitad p{margin:.15rem 0 0;font-size:.82rem;line-height:1.35;font-weight:600}
+.entrega{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:.95rem}
+.entrega small{display:block;font:800 .62rem/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
+.entrega b{display:block;font:700 1.25rem/1.1 var(--serif)}
+.acciones{display:grid;grid-template-columns:1fr;margin-top:1.1rem;padding-right:4rem}
+.btn{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.25rem;padding:0 .8rem;text-decoration:none;font-weight:800;font-size:.92rem}
+.btn-a{background:var(--light);color:var(--wine)}
+.btn-b{border:1px solid #fff8e899;color:var(--light)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:1.15rem;height:1.15rem}
+.btn-a{min-height:3.4rem;font-size:1rem}
+.wa{position:fixed;z-index:4;right:max(1.6rem,calc((100vw - 34rem)/2 + 1.6rem));bottom:calc(env(safe-area-inset-bottom,0px) + 2.71rem);width:3.4rem;height:3.4rem;border-radius:50%;display:grid;place-items:center;background:var(--light);color:var(--wine);box-shadow:0 6px 18px #0006;text-decoration:none;transition:transform .15s}
+.wa:active{transform:scale(.94)}
+.wa svg{width:1.7rem;height:1.7rem}
+.sabores button{all:unset;cursor:pointer;display:block;width:100%;-webkit-tap-highlight-color:transparent}
+.sabores button:focus-visible img{box-shadow:0 0 0 3px var(--light)}
+.mitad{cursor:pointer;border:0;width:100%;text-align:left;font:inherit}
+.mitad .mas{margin-left:auto;font:800 .72rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--wine);white-space:nowrap}
+.tip a{color:var(--light);font-weight:800;text-decoration:none;border-bottom:1px solid #fff8e880;padding-bottom:1px}
+.tip{margin:.45rem 0 0;font-size:.74rem;font-weight:600;color:var(--cream);text-align:center;opacity:.9}
+button.btn{font-family:var(--sans);cursor:pointer;border:0}
+.btn-b{background:transparent}
+.btn-a b{font-weight:800}.btn-a small{font-weight:700;opacity:.8}
+dialog.hoja{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:34rem;max-height:92svh;padding:0;border:0;background:var(--light);color:var(--cafe);overflow:auto;overscroll-behavior:contain;font-size:16px}
+dialog.hoja::backdrop{background:#231c17b3}
+dialog.hoja[open]{animation:sube .22s ease-out}
+@keyframes sube{from{transform:translateY(24px);opacity:.4}}
+.hoja-in{padding:18px 20px calc(env(safe-area-inset-bottom,0px) + 18px)}
+.hoja-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.hoja-h h2{margin:0;font:700 30px/1 var(--serif);color:var(--wine2);letter-spacing:-.02em}
+.x{width:44px;height:44px;border:1px solid var(--sand);background:transparent;font:600 22px/1 var(--sans);color:var(--cafe);cursor:pointer}
+.vista{display:flex;align-items:center;gap:16px;margin:2px 0 4px}
+.foto-p{position:relative;flex:none;width:min(42vw,170px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.5px var(--sand),0 10px 24px #231c1733;background:var(--cream)}
+.foto-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .2s}
+.foto-p img.b{clip-path:inset(0 0 0 50%)}
+.foto-p .corte{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--light)}
+.vista-t h3{margin:0;font:700 26px/1.02 var(--serif);color:var(--wine2)}
+.vista-t p{margin:6px 0 0;font-size:14px;font-weight:700;color:#675748}
+.vista-t strong{display:block;margin-top:6px;font:700 30px/1 var(--serif);color:var(--wine)}
+.pie{position:sticky;bottom:0;margin:14px -20px calc(-18px - env(safe-area-inset-bottom,0px));padding:10px 20px calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(#fff8e800,var(--light) 30%)}
+.pie .go{margin-top:0}
+.lbl{margin:16px 0 8px;font:800 11px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#675748}
+.opc{display:grid;gap:8px}
+.opc.dos{grid-template-columns:1fr 1fr}.opc.cuatro{grid-template-columns:repeat(4,minmax(0,1fr))}
+.op{min-height:52px;padding:8px 10px;border:1px solid var(--sand);background:#fff;color:var(--cafe);font:700 14px/1.2 var(--sans);cursor:pointer;text-align:center}
+.op b{display:block;font:700 21px/1 var(--serif)}.op small{display:block;font-size:12px;color:#675748;margin-top:3px}
+.op[aria-pressed="true"]{border-color:var(--wine);background:var(--wine);color:var(--light)}
+.op[aria-pressed="true"] small{color:var(--cream)}
+.op img{display:block;width:44px;height:44px;border-radius:50%;margin:0 auto 5px;object-fit:cover}
+.op.sab{padding:8px 4px;font-size:12px}
+.cant{display:flex;align-items:center;gap:14px}
+.cant button{width:48px;height:48px;border:1px solid var(--sand);background:#fff;font:700 22px/1 var(--sans);color:var(--wine);cursor:pointer}
+.cant output{min-width:24px;text-align:center;font:800 22px/1 var(--sans)}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;margin-top:18px;border:0;background:var(--wine);color:var(--light);font:800 16px/1 var(--sans);cursor:pointer}
+.go:disabled{opacity:.5}
+.lineas{list-style:none;margin:0;padding:0;border-top:1px solid var(--sand)}
+.lineas li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #c9b9a180}
+.lineas .nom{flex:1;min-width:0;font-size:14px;font-weight:700;line-height:1.3}.lineas .nom small{display:block;font-weight:600;color:#675748}
+.lineas .mini{display:flex;align-items:center;gap:6px}.lineas .mini button{width:36px;height:36px;border:1px solid var(--sand);background:#fff;font:700 18px/1 var(--sans);color:var(--wine);cursor:pointer}
+.lineas .mini span{min-width:18px;text-align:center;font-weight:800}
+.campo{display:block;margin-top:10px;font-size:13px;font-weight:700;color:#675748}
+.campo input,.campo textarea{display:block;width:100%;margin-top:5px;min-height:48px;padding:10px 12px;border:1px solid var(--sand);background:#fff;color:var(--cafe);font:600 16px var(--sans);border-radius:0}
+.campo textarea{min-height:64px;resize:vertical}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.totales{margin-top:16px;padding-top:10px;border-top:1px solid var(--sand);font-size:14px}
+.totales div{display:flex;justify-content:space-between;padding:3px 0}
+.totales .t{font:700 26px/1.2 var(--serif);color:var(--wine2)}
+.aviso{margin:12px 0 0;padding:10px 12px;background:var(--cream);font-size:13px;line-height:1.4;font-weight:600}
+.listo{text-align:center;padding:10px 0}
+.listo h2{margin:6px 0 8px;font:700 34px/1 var(--serif);color:var(--wine2)}
+.listo p{margin:0 auto;max-width:22rem;font-size:15px;line-height:1.5}
+.listo .ref{display:inline-block;margin:14px 0 4px;padding:8px 16px;border:1px solid var(--wine);font:800 22px/1 var(--sans);letter-spacing:.04em;color:var(--wine)}
+/* Cómo llegar */
+.bajo{max-width:34rem;margin:0 auto;background:var(--light);color:var(--cafe);--hair:#d9ccb8;--ink:#231c17;--muted:#675748;font-size:16px}
+.bajo .ubicacion{margin:0;padding:34px 22px 10px;border-top:0}
 
-/* Contacto directo: separado del carrito fijo. */
-.whatsapp-float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:7;display:grid;place-items:center;width:54px;height:54px;border:1px solid #fff8e85c;border-radius:50%;background:var(--wine);color:var(--light);box-shadow:0 4px 18px #231c173d;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .16s ease,box-shadow .16s ease}
-.whatsapp-float svg{width:29px;height:29px;display:block;fill:currentColor}
-@media(hover:hover){.whatsapp-float:hover{transform:translateY(-2px);box-shadow:0 6px 22px #231c174d}}
-.whatsapp-float:active{transform:scale(.96)}
-@media(prefers-reduced-motion:reduce){.whatsapp-float{transition:none}}
-main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
-
-/* V6 · pedido rápido */
-.hero .brand-slogan{font:italic 600 clamp(20px,3.4vw,28px)/1.2 var(--serif);margin:8px 0 0;color:var(--light)}
-.pizza .pizza-size{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pizza-price{font:800 13px/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}.menu-controls{display:flex;align-items:center;gap:5px;min-width:86px;justify-content:flex-end}.menu-controls button{min-width:34px;min-height:44px;display:grid;place-items:center;border:1px solid var(--hair);background:none;color:var(--wine)}.menu-controls .menu-plus{background:var(--wine);border-color:var(--wine);color:var(--light)}.menu-controls .menu-qty{min-width:1.5ch;text-align:center;font-weight:800;font-size:13px}.menu-controls .menu-qty[hidden],.menu-controls button[hidden]{display:none!important}.menu-controls .menu-plus.is-empty{display:flex;gap:5px;padding:0 8px;font-size:11px;font-weight:800}.menu-controls .menu-plus.is-empty svg{width:16px;height:16px}
-.order-form{margin-top:14px}.order-form .method{margin:12px 0}.form-field{display:flex;flex-direction:column;gap:5px;margin:0 0 11px;font-size:12px;font-weight:800}.form-field input,.form-field textarea{width:100%;min-height:46px;border:1px solid var(--hair);border-radius:0;background:#fffaf0;color:var(--ink);font:600 16px/1.35 var(--sans);padding:10px;scroll-margin-bottom:150px}.form-field textarea{min-height:70px;resize:vertical}.delivery-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.delivery-grid .full{grid-column:1/-1}.receipt-actions .primary:disabled{opacity:.5;cursor:not-allowed}.receipt .method label:has(input:checked){border-color:var(--wine);background:#771f2509}.order-form .total{margin:10px 0}.clear-cart{border:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--muted);font-size:11px;padding:8px 0;min-height:36px}.receipt-actions .hint{margin:6px 0 8px}.receipt-actions{padding-top:9px}.order-form .method input{width:16px;height:16px}.receipt-actions button.primary{font:800 13px var(--sans)}.receipt-actions .continue{min-height:40px}
-@media(max-width:350px){.menu-controls{gap:3px;min-width:78px}.menu-controls button{min-width:30px}.menu-controls .menu-plus.is-empty{padding:0 5px}}
-[hidden]{display:none!important}
-.hero .brand-slogan{font-size:clamp(20px,3.4vw,28px)}
-/* Delivery pricing and checkout summary */
-.delivery-method{display:grid;grid-template-columns:1fr;gap:6px}.delivery-method label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;padding:10px 11px}.delivery-method label span{font-size:13px}.delivery-method label small{display:block;font-size:11px;color:var(--muted);font-weight:600}.delivery-method label strong{font-size:12px;color:var(--wine);white-space:nowrap}.delivery-summary{border-top:1px solid var(--hair);padding-top:10px;margin-top:15px}.delivery-summary>div{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;margin:5px 0}.delivery-summary .grand-total{border-top:1px solid var(--hair);margin-top:10px;padding-top:10px;font-size:16px;color:var(--wine)}.grand-total strong:last-child{font-size:22px}
-/* V6.2 · selección por sabor y legibilidad */
-.pizza.pizza-v62{grid-template-columns:24px minmax(0,1fr);align-items:start;row-gap:10px;padding:18px 0}
-.pizza-v62 .num{margin-top:10px}
-.pizza-v62 .pizza-desc{margin:6px 0 0;color:var(--muted);font-size:14px;font-weight:600}
-.size-rows{grid-column:2/-1;display:grid;gap:8px}
-.size-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;min-height:60px;padding:6px 6px 6px 14px;border:1px solid var(--hair);background:#fffaf0;transition:border-color .15s,background .15s}
-.size-row.has-qty{border-color:var(--wine);background:#771f250a}
-.size-row-label strong{display:block;font-size:16px;font-weight:800;line-height:1.15}
-.size-row-label small{display:block;font-size:13px;font-weight:600;color:var(--muted);line-height:1.3}
-.size-row-price{font-size:16px;font-weight:800;white-space:nowrap}
-.size-row .menu-controls{min-width:0;gap:4px}
-.size-row .menu-controls button{min-width:48px;min-height:48px}
-.size-row .menu-controls .menu-qty{min-width:2ch;font-size:17px}
-.size-row .menu-controls .menu-plus.is-empty{padding:0 12px;font-size:14px;gap:6px}
-.size-row .menu-controls .menu-plus.is-empty svg{width:18px;height:18px}
-.selection{font-size:14px}
-.intro small{font-size:13px}
-.dock-summary{font-size:13px}.dock-summary strong{font-size:18px}
-.checkout{min-height:50px;font-size:15px;padding-inline:18px}
-.line strong{font-size:16px}.line small{font-size:13px}
-.hint,.order-status-note{font-size:13px}
-.form-field{font-size:14px}
-.delivery-method label span{font-size:15px}.delivery-method label small{font-size:12px}
-@media(max-width:620px){.pizza.pizza-v62{grid-template-columns:18px minmax(0,1fr)}.size-row{gap:8px;padding-left:12px}}
-@media(max-width:350px){.size-row{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.size-row-price{grid-column:1;grid-row:2;font-size:15px}.size-row .menu-controls{grid-column:2;grid-row:1/3}.size-row .menu-controls button{min-width:44px}}
-/* V6.5 · fotos */
-.pz-photo{grid-column:1/-1;margin:4px 0 6px;position:relative;aspect-ratio:4/3;background:#ead9c3;overflow:hidden}
-.pz-photo img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.015);transition:opacity .5s ease,transform .8s ease}
-.pz-photo.is-loaded img{opacity:1;transform:none}
-.pz-photo figcaption{position:absolute;left:10px;bottom:10px;padding:5px 9px;background:#f8f2e5e6;color:#231c17;font-size:11px;font-weight:800;letter-spacing:.02em}
-.pizza.pizza-v62{padding:26px 0 22px}
-.pizza-v62 h3{font-size:clamp(30px,8vw,38px);line-height:1}
-.size-row.has-thumb{grid-template-columns:44px minmax(0,1fr) auto auto;padding-left:8px}
-.size-row.has-thumb .size-thumb{grid-column:1;grid-row:1;width:44px;height:44px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 1px #c9b9a1}
-.size-row.has-thumb .size-row-label{grid-column:2;grid-row:1}
-.size-row.has-thumb .size-row-price{grid-column:3;grid-row:1}
-.size-row.has-thumb .menu-controls{grid-column:4;grid-row:1}
-@media(max-width:400px){.size-row.has-thumb{grid-template-columns:40px minmax(0,1fr) auto;row-gap:2px}.size-row.has-thumb .size-thumb{width:40px;height:40px;grid-row:1/3;align-self:center}.size-row.has-thumb .size-row-price{grid-column:2;grid-row:2;font-size:15px}.size-row.has-thumb .menu-controls{grid-column:3;grid-row:1/3}.size-row.has-thumb .size-row-label{align-self:end}}
-@media(prefers-reduced-motion:reduce){.pz-photo img{transition:none;transform:none}}
-/* V6.6 · mitad y mitad */
-.half-card{border-top:1px solid var(--hair)}
-.half-card .num{font-size:20px;margin-top:4px}
-.half-body{grid-column:2/-1;display:grid;gap:10px}
-.half-preview{position:relative;width:min(100%,300px);aspect-ratio:1;margin:4px auto 6px;border-radius:50%;background:#ead9c3;box-shadow:inset 0 0 0 2px #c9b9a1;overflow:hidden}
-.half-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.half-preview .half-a{clip-path:inset(0 50% 0 0)}.half-preview .half-b{clip-path:inset(0 0 0 50%)}
-.half-preview .half-line{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff8e8;box-shadow:0 0 6px #0004}
-.half-lbl{position:absolute;bottom:14%;max-width:44%;padding:4px 8px;background:#f8f2e5eb;color:#231c17;font-size:12px;font-weight:800;line-height:1.2;text-align:center}
-.half-lbl-a{right:calc(50% + 8px)}.half-lbl-b{left:calc(50% + 8px)}
-.half-step{display:flex;align-items:center;gap:10px;margin:8px 0 0;font-size:15px;font-weight:800}
-.half-step b{width:26px;height:26px;border-radius:50%;background:var(--wine);color:#fff8e8;display:grid;place-items:center;font-size:13px;flex:none}
-.half-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.half-opt{min-height:52px;padding:8px 10px;border:1px solid var(--hair);background:#fffaf0;color:var(--ink);text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px;cursor:pointer}
-.half-opt strong{font-size:15px;font-weight:800;line-height:1.2}.half-opt small{font-size:12px;color:var(--muted);font-weight:600}
-.half-opt[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff8e8}.half-opt[aria-pressed=true] small{color:#f1d9cf}
-.half-opt:disabled{opacity:.35;cursor:default}
-.half-add{width:100%;min-height:54px;margin-top:8px;display:flex;align-items:center;justify-content:center;border:0;background:var(--wine);color:#fff8e8;font:800 16px/1 var(--sans,inherit);cursor:pointer}
-.half-add:disabled{opacity:.45;cursor:default}
-.half-note{margin:0;font-size:13px;font-weight:700;color:var(--wine);min-height:18px}
 /* V6.7 · ubicación */
 .ubicacion{margin:34px 0 8px;padding-top:26px;border-top:1px solid var(--hair)}
 .ubi-eyebrow{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--wine)}
@@ -165,34 +166,65 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .ubi-ref{font:700 7px var(--sans);fill:#675748}
 .ubi-ref-suave{fill:#9a8a76;font-weight:600}
 .ubi-pueblo{font:italic 700 10.5px var(--serif);fill:#8a7a69}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.sent-ref{margin:0 0 10px;padding:12px 14px;border:1px solid var(--hair);border-radius:12px;color:var(--ink);font-size:14px;line-height:1.45}
-.sent-ref b{color:var(--wine)}
-.service-status[data-open="pre"]{background:#f4e4c6;color:#5e151a;border-color:#f4e4c6}
-.welcome-closed[data-phase="anticipado"]{color:var(--ink);background:#f4e4c666;border-color:#c9b9a1}
-.order-status-note[data-phase="anticipado"]{color:var(--ink)}
+
+.pie-web{margin-top:26px;padding:30px 22px calc(env(safe-area-inset-bottom,0px) + 30px);background:var(--wine);color:var(--light);text-align:center}
+.pie-web img{display:block;width:96px;height:64px;margin:0 auto 10px;object-fit:contain}
+.pie-web p{margin:4px 0;font-size:14px;font-weight:600;color:var(--cream)}
+.pie-web a{color:var(--light);font-weight:800}
+.pie-web .pie-peq{margin-top:10px;font-size:12px;opacity:.8}
+@media (min-width:600px){body{background:#3a1013}.menu,.bajo{box-shadow:0 0 60px #0007}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><img class="logo" width="113" height="62" src="data:image/png;base64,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" alt="Serena di Mare"><div class="top-info"><strong>Solo Pick Up y Delivery</strong><span class="top-hours">Horario de atención</span><span class="top-time">6:30 p. m. – 9:00 p. m.</span><span class="service-status" id="serviceStatus" role="status" aria-live="polite" hidden></span></div></div></header>
-<section class="hero" aria-labelledby="headline"><div class="wrap">
-<div><p class="eyebrow">Serena di Mare / La carta</p><h1 id="headline">Delgada.<em>Crocante.</em></h1><p>Pizza artesanal en Botánika.</p><p class="brand-slogan">Felicidad en cada porción.</p></div>
-<svg class="mark" viewBox="0 0 200 190" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle class="thin" cx="100" cy="95" r="88" stroke-dasharray="1 5"/><circle class="thin" cx="100" cy="95" r="77"/><path d="M56 52c30-18 68-12 91 12l-62 80-29-92Z"/><path d="M60 62c25-15 56-10 77 9M85 144l-2 10 67-86-3-4"/><circle cx="88" cy="74" r="6"/><circle cx="106" cy="91" r="5"/><circle cx="83" cy="104" r="4"/><path d="m145 106 3 7 7 3-7 3-3 7-3-7-7-3 7-3Zm-94-5 2 4 4 2-4 2-2 4-2-4-4-2 4-2Z"/></svg>
-</div></section>
-<div class="band"><div class="wrap edition"><span>Botánika · Zona Manzanillo</span><span>Pizzería tradicional</span></div></div>
+<main class="menu">
+<div class="foto" role="img" aria-label="Pizza pepperoni de Serena di Mare, delgada y crocante"></div>
 
-<main class="wrap">
-<div class="intro"><h2>Las pizzas</h2><small class="js-only">Elige tamaño y cantidad<br>en cada sabor.</small><small class="fallback-only">Elige las porciones<br>junto a tu sabor.</small></div>
-<p class="selection js-only" id="selection">Pequeña: 4 porciones · Mediana: 8 porciones. Puedes pedir varios sabores, tamaños o mitad y mitad.</p>
-<p class="selection fallback-only">Pequeña (4 porciones) · <strong>$25.000</strong> &nbsp; / &nbsp; Mediana (8 porciones) · <strong>$35.000</strong></p>
-<section id="menu" aria-label="Sabores de pizza">
-<article class="pizza"><span class="num" aria-hidden="true">01</span><div class="item-detail"><div><h3>Pepperoni</h3></div></div><div class="direct"><a aria-label="Pedir Pepperoni de 4 porciones por WhatsApp" href="https://wa.me/573005041533?text=Hola%2C%20Serena%20di%20Mare.%20Quiero%20pedir%20una%20pizza%20Pepperoni%20peque%C3%B1a%20de%204%20porciones.%20%C2%BFMe%20confirman%20disponibilidad%3F">Pequeña<br>4 porc.</a><a aria-label="Pedir Pepperoni de 8 porciones por WhatsApp" href="https://wa.me/573005041533?text=Hola%2C%20Serena%20di%20Mare.%20Quiero%20pedir%20una%20pizza%20Pepperoni%20mediana%20de%208%20porciones.%20%C2%BFMe%20confirman%20disponibilidad%3F">Mediana<br>8 porc.</a></div></article>
-<article class="pizza"><span class="num" aria-hidden="true">02</span><div class="item-detail"><div><h3>Hawaiana</h3></div></div><div class="direct"><a aria-label="Pedir Hawaiana de 4 porciones por WhatsApp" href="https://wa.me/573005041533?text=Hola%2C%20Serena%20di%20Mare.%20Quiero%20pedir%20una%20pizza%20Hawaiana%20peque%C3%B1a%20de%204%20porciones.%20%C2%BFMe%20confirman%20disponibilidad%3F">Pequeña<br>4 porc.</a><a aria-label="Pedir Hawaiana de 8 porciones por WhatsApp" href="https://wa.me/573005041533?text=Hola%2C%20Serena%20di%20Mare.%20Quiero%20pedir%20una%20pizza%20Hawaiana%20mediana%20de%208%20porciones.%20%C2%BFMe%20confirman%20disponibilidad%3F">Mediana<br>8 porc.</a></div></article>
-<article class="pizza"><span class="num" aria-hidden="true">03</span><div class="item-detail"><div><h3>Jamón y queso</h3></div></div><div class="direct"><a aria-label="Pedir Jamón y queso de 4 porciones por WhatsApp" href="https://wa.me/573005041533?text=Hola%2C%20Serena%20di%20Mare.%20Quiero%20pedir%20una%20pizza%20Jam%C3%B3n%20y%20queso%20peque%C3%B1a%20de%204%20porciones.%20%C2%BFMe%20confirman%20disponibilidad%3F">Pequeña<br>4 porc.</a><a aria-label="Pedir Jamón y queso de 8 porciones por WhatsApp" href="https://wa.me/573005041533?text=Hola%2C%20Serena%20di%20Mare.%20Quiero%20pedir%20una%20pizza%20Jam%C3%B3n%20y%20queso%20mediana%20de%208%20porciones.%20%C2%BFMe%20confirman%20disponibilidad%3F">Mediana<br>8 porc.</a></div></article>
-<article class="pizza"><span class="num" aria-hidden="true">04</span><div class="item-detail"><div><h3>Pollo y maíz</h3></div></div><div class="direct"><a aria-label="Pedir Pollo y maíz de 4 porciones por WhatsApp" href="https://wa.me/573005041533?text=Hola%2C%20Serena%20di%20Mare.%20Quiero%20pedir%20una%20pizza%20Pollo%20y%20ma%C3%ADz%20peque%C3%B1a%20de%204%20porciones.%20%C2%BFMe%20confirman%20disponibilidad%3F">Pequeña<br>4 porc.</a><a aria-label="Pedir Pollo y maíz de 8 porciones por WhatsApp" href="https://wa.me/573005041533?text=Hola%2C%20Serena%20di%20Mare.%20Quiero%20pedir%20una%20pizza%20Pollo%20y%20ma%C3%ADz%20mediana%20de%208%20porciones.%20%C2%BFMe%20confirman%20disponibilidad%3F">Mediana<br>8 porc.</a></div></article>
+<header class="top">
+<img class="logo" src="data:image/png;base64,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" alt="Serena di Mare · Pizzería tradicional" width="132" height="88">
+<p class="horario"><span id="fase">Pick Up y domicilio</span><b>6:30 – 9:00 p. m.</b></p>
+</header>
+
+<div class="ver" aria-hidden="true"></div>
+
+<section aria-labelledby="titulo">
+<p class="eyebrow">Serena di Mare / Menú</p>
+<h1 id="titulo">Delgada. <em>Crocante.</em></h1>
+<p class="slogan">Felicidad en cada porción.</p>
+
+<div class="precios">
+<div class="precio"><small>Pequeña</small><strong>$25.000</strong><span>4 porciones</span></div>
+<div class="precio"><small>Mediana</small><strong>$35.000</strong><span>8 porciones</span></div>
+</div>
+
+<ul class="sabores" aria-label="Sabores">
+<li><button type="button" data-sabor="pepperoni" aria-label="Pedir Pepperoni"><img src="/img/pepperoni-pequena-mini.webp" alt="" width="62" height="62"><span>Pepperoni</span></button></li>
+<li><button type="button" data-sabor="hawaiana" aria-label="Pedir Hawaiana"><img src="/img/hawaiana-pequena-mini.webp" alt="" width="62" height="62"><span>Hawaiana</span></button></li>
+<li><button type="button" data-sabor="jamon-queso" aria-label="Pedir Jamón y queso"><img src="/img/jamon-queso-pequena-mini.webp" alt="" width="62" height="62"><span>Jamón y queso</span></button></li>
+<li><button type="button" data-sabor="pollo-maiz" aria-label="Pedir Pollo y maíz"><img src="/img/pollo-maiz-pequena-mini.webp" alt="" width="62" height="62"><span>Pollo y maíz</span></button></li>
+</ul>
+
+<button type="button" class="mitad" id="abrirMitad">
+<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3a21 21 0 0 0 0 42Z" fill="#771f25"/><path d="M24 3a21 21 0 0 1 0 42Z" fill="#c9b9a1"/><path d="M24 3v42" stroke="#fff8e8" stroke-width="2.5"/></svg>
+<div><b>Mitad y mitad</b><p>Combina dos sabores en cualquier tamaño, al mismo precio.</p></div>
+<span class="mas" aria-hidden="true">Armar</span>
+</button>
+
+<div class="entrega">
+<p style="margin:0"><small>Botánika</small><b>Entrega gratis</b></p>
+<p style="margin:0"><small>Zona Manzanillo</small><b>Domicilio $5.000</b></p>
+</div>
+
+<div class="acciones">
+<button type="button" class="btn btn-a" id="principal">Pedir ahora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+</div>
+<p class="tip"><span id="tip">Toca una pizza para pedirla</span> · <a href="#llegar">Cómo llegar ↓</a></p>
 </section>
-<section class="ubicacion" id="ubicacion" aria-labelledby="ubicacionTitulo">
-<p class="ubi-eyebrow">Dónde estamos</p>
+</main>
+<a class="wa" href="https://wa.me/573005041533?text=Hola%2C%20Serena%20di%20Mare%21" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.7 9.7 0 0 0 3.7 16.9L2.4 21.6l4.8-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1 0-.1-.2-.2-.5-.3Z"/></svg></a>
+
+<div class="bajo">
+<section class="ubicacion" id="llegar" aria-labelledby="ubicacionTitulo">
+<p class="ubi-eyebrow">Cómo llegar</p>
 <h2 id="ubicacionTitulo">Botánika, Serena del Mar</h2>
 <figure class="ubi-mapa">
 <div class="ubi-scroll" tabindex="0" aria-label="Mapa, desliza para ver más"><svg viewBox="0 0 382.9 237.2" role="img" aria-labelledby="mapaTitulo mapaDesc">
@@ -235,272 +267,176 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 </div>
 <p class="ubi-nota">El punto exacto de recogida te lo enviamos por WhatsApp al confirmar tu pedido.</p>
 </section>
-<div class="foot"><span>Precios en pesos colombianos.</span><span>Entrega gratis en Botánika · Domicilios Zona Manzanillo: $5.000 por pedido.</span></div>
-</main>
-<div class="dock"><div class="wrap"><div class="dock-summary js-only"><span id="count">0 pizzas</span><strong id="subtotal">$0</strong></div><button class="checkout js-only" id="review" type="button" disabled>Ver pedido <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12h15m-6-5.5 6 5.5-6 5.5"/></svg></button><span class="fallback-only">Serena di Mare</span><a class="checkout fallback-only" href="https://wa.me/573005041533">Pedir por WhatsApp <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.5a7.8 7.8 0 0 1-8 7.5 9 9 0 0 1-3.1-.6L5 20l.9-3.5A7.2 7.2 0 0 1 4 11.5 7.8 7.8 0 0 1 12 4a7.8 7.8 0 0 1 8 7.5Z"/><path d="M8.5 11.5h6.7m-2.6-2.4 2.6 2.4-2.6 2.4"/></svg></a></div></div>
-<p class="sr" id="live" role="status" aria-live="polite"></p>
-<dialog class="welcome" id="welcome" aria-labelledby="welcomeTitle" aria-describedby="welcomeConfirm"><div class="welcome-brand"><img id="welcomeLogo" alt="Serena di Mare · Pizzería tradicional" width="136" height="76"></div><div class="welcome-content"><p class="welcome-kicker">Un gusto tenerte aquí</p><h2 id="welcomeTitle">Bienvenido a<br>Serena di Mare</h2><p class="welcome-copy">Felicidad en cada porción.<br>Pizza artesanal, delgada y crocante.</p><div class="welcome-hours"><small>Horario de entregas</small><strong>6:30 p. m. – 9:00 p. m.</strong></div><p class="welcome-note" id="welcomeConfirm">Tu pedido estará confirmado cuando te respondamos por WhatsApp.</p><p class="welcome-closed" id="welcomeClosed" hidden></p><button class="primary" id="startOrder" type="button">Pedir ahora <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h15m-6-5.5 6 5.5-6 5.5"/></svg></button><p class="welcome-service">Solo Pick Up y Delivery<br>Entrega gratis en Botánika<br>Domicilios Zona Manzanillo: $5.000</p></div></dialog>
-<dialog id="receipt" aria-labelledby="receiptTitle"><div class="receipt">
-<div class="receipt-head"><h2 id="receiptTitle">Tu pedido</h2><button class="close" type="button" id="close" aria-label="Cerrar y volver a la carta"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div>
-<div id="lines"></div><button id="clearCart" class="clear-cart" type="button">Vaciar carrito</button><div class="total"><span>Subtotal de pizzas</span><span id="receiptTotal">$0</span></div><form id="orderForm" class="order-form">
-<fieldset class="method delivery-method"><legend>¿Cómo quieres recibir tu pedido?</legend>
-<label><input type="radio" name="method" value="recogida" checked><span>Recoger en Botánika<small>Pick Up</small></span><strong>Gratis</strong></label>
-<label><input type="radio" name="method" value="botanika"><span>Entrega en Botánika<small>Dentro del conjunto</small></span><strong>Gratis</strong></label>
-<label><input type="radio" name="method" value="domicilio"><span>A domicilio<small>Otros conjuntos de Zona Manzanillo</small></span><strong>$5.000</strong></label>
-</fieldset>
-<label class="form-field" for="customerName">Tu nombre<input id="customerName" name="customerName" autocomplete="given-name" placeholder="Ej. Camila" maxlength="80" required></label><label class="form-field" for="customerPhone">Celular (WhatsApp)<input id="customerPhone" name="customerPhone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Ej. 300 123 4567" maxlength="16" required></label><label class="hp" aria-hidden="true">No llenar<input id="website" name="website" tabindex="-1" autocomplete="off"></label>
-<div id="deliveryFields" class="delivery-grid" hidden><label class="form-field full" id="communityField" for="community">Conjunto residencial<input id="community" name="community" placeholder="Nombre del conjunto" maxlength="100" disabled></label><label class="form-field" for="tower">Torre<input id="tower" name="tower" placeholder="Ej. 2 o N/A" maxlength="40" disabled></label><label class="form-field" for="apartment">Apartamento o casa<input id="apartment" name="apartment" placeholder="Ej. 403" maxlength="40" disabled></label></div>
-<fieldset class="method"><legend>¿Cómo vas a pagar?</legend><label><input type="radio" name="payMethod" value="Transferencia" required> Transferencia</label><label><input type="radio" name="payMethod" value="Efectivo" required> Efectivo</label></fieldset>
-<label class="form-field" for="notes">Observaciones (opcional)<textarea id="notes" name="notes" placeholder="Indicaciones de entrega u otras observaciones" maxlength="250" rows="2"></textarea></label>
-<div class="delivery-summary" aria-live="polite"><div><span>Subtotal de pizzas</span><span id="finalSubtotal">$0</span></div><div><span id="feeLabel">Recogida</span><span id="deliveryFee">Gratis</span></div><div class="grand-total"><strong>Total a pagar</strong><strong id="grandTotal">$0</strong></div></div>
-<p class="hint" id="hint">Confirma disponibilidad y horario de recogida por WhatsApp.</p>
-<div class="payment" id="payment" hidden><strong>Transferencia</strong><p class="hint">Primero confirma disponibilidad y total por WhatsApp.</p><code id="payKey"></code><br><button class="copy" id="copy" type="button">Copiar llave</button><span id="copyStatus" role="status"></span></div>
-<div class="receipt-actions"><p class="sent-ref" id="sentRef" role="status" hidden></p><p class="order-status-note" id="orderClosed" hidden></p><button class="primary" id="send" type="submit" disabled>Enviar pedido por WhatsApp <svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.5a7.8 7.8 0 0 1-8 7.5 9 9 0 0 1-3.1-.6L5 20l.9-3.5A7.2 7.2 0 0 1 4 11.5 7.8 7.8 0 0 1 12 4a7.8 7.8 0 0 1 8 7.5Z"/><path d="M8.5 11.5h6.7m-2.6-2.4 2.6 2.4-2.6 2.4"/></svg></button>
-<p class="hint">Se abrirá WhatsApp con tu pedido y tus datos. Toca Enviar y espera nuestra confirmación.</p>
-<button class="continue" type="button" id="continue">Seguir agregando pizzas</button></div></form>
-</div></dialog>
-<script id="ordering">
-"use strict";
-// Configuración de operación. En un futuro, el portal administrativo puede publicar
-// un JSON de solo lectura con {"mode":"auto"|"closed"|"open"} en STATUS_ENDPOINT.
-// No contiene credenciales ni modifica datos del backend. El modo local se usa
-// mientras no exista el endpoint; cualquier cambio local requiere republicar.
-const SERVICE_CONFIG=Object.freeze({timeZone:"America/Bogota",opensAt:18*60+30,closesAt:21*60,mode:"auto",statusEndpoint:""});
-let remoteMode=null;
-const serviceClock=new Intl.DateTimeFormat("en-GB",{timeZone:SERVICE_CONFIG.timeZone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
-function isServiceOpen(now=new Date(),mode=remoteMode??SERVICE_CONFIG.mode){
- if(mode==="closed")return false;
- if(mode==="open")return true;
- const parts=serviceClock.formatToParts(now);
- const mins=Number(parts.find(p=>p.type==="hour").value)*60+Number(parts.find(p=>p.type==="minute").value);
- return mins>=SERVICE_CONFIG.opensAt&&mins<SERVICE_CONFIG.closesAt;
-}
-/* Antes de las 6:30 p. m. se reciben pedidos anticipados; se despachan desde la apertura. */
-function servicePhase(now=new Date()){
- const mode=remoteMode??SERVICE_CONFIG.mode;
- if(mode==="closed")return"cerrado";if(mode==="open")return"abierto";
- const parts=serviceClock.formatToParts(now);
- const mins=Number(parts.find(p=>p.type==="hour").value)*60+Number(parts.find(p=>p.type==="minute").value);
- return mins<SERVICE_CONFIG.opensAt?"anticipado":mins<SERVICE_CONFIG.closesAt?"abierto":"cerrado";
-}
-const PHASE_TEXT={
- anticipado:{pill:"Recibiendo pedidos",welcome:"Ya estamos recibiendo pedidos. Haz el tuyo desde ahora y lo despachamos a partir de las 6:30 p. m.",order:"Tu pedido queda apartado. Lo despachamos a partir de las 6:30 p. m."},
- abierto:{pill:"Abierto"},
- cerrado:{pill:"Cerrado por hoy",welcome:"Por hoy ya cerramos. Mañana recibimos pedidos desde temprano y despachamos a partir de las 6:30 p. m.",order:"Por hoy ya cerramos. Si lo envías ahora, te confirmamos por WhatsApp."}
-};
-function updateServiceStatus(){
- const phase=servicePhase(),t=PHASE_TEXT[phase],status=byId("serviceStatus");
- if(status.textContent!==t.pill)status.textContent=t.pill;
- status.dataset.open=phase==="abierto"?"true":phase==="anticipado"?"pre":"false";status.hidden=false;
- for(const[id,key]of[["welcomeClosed","welcome"],["orderClosed","order"]]){const n=byId(id);n.hidden=!t[key];if(t[key])n.textContent=t[key];n.dataset.phase=phase;}
-}
-async function refreshRemoteStatus(){
- if(!SERVICE_CONFIG.statusEndpoint)return;
- try{const response=await fetch(SERVICE_CONFIG.statusEndpoint,{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(5000)});if(!response.ok)throw new Error("Estado no disponible");const data=await response.json();if(!["auto","open","closed"].includes(data.mode))throw new Error("Modo no válido");remoteMode=data.mode;}catch{ /* Conserva el último estado válido; si nunca hubo uno, usa modo local. */ }
- updateServiceStatus();
-}
-function initWelcome(){
- const welcome=byId("welcome");byId("welcomeLogo").src=document.querySelector(".top .logo").src;
- updateServiceStatus();refreshRemoteStatus();
- setInterval(updateServiceStatus,1000);
- if(SERVICE_CONFIG.statusEndpoint)setInterval(refreshRemoteStatus,30000);
- document.addEventListener("visibilitychange",()=>{if(!document.hidden){updateServiceStatus();refreshRemoteStatus();}});
- const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:SERVICE_CONFIG.timeZone,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
- const dismiss=()=>{try{localStorage.setItem("sdm.welcome.day",today());}catch{}if(welcome.open)welcome.close();};
- byId("startOrder").addEventListener("click",dismiss);
- welcome.addEventListener("cancel",event=>{event.preventDefault();dismiss();});
- welcome.addEventListener("close",()=>document.documentElement.classList.remove("welcome-active"));
- let seen=false;try{seen=localStorage.getItem("sdm.welcome.day")===today();}catch{}
- if(!seen&&typeof welcome.showModal==="function"){welcome.showModal();document.documentElement.classList.add("welcome-active");}
-}
-const WA="573005041533";
-const PAYMENT_KEY=""; // Llave comercial: dejar vacía hasta recibir autorización y valor exacto.
-const PRICES={4:25000,8:35000};
-const SIZE_NAMES={4:"Pequeña",8:"Mediana"};
-const sizeLabel=s=>SIZE_NAMES[s]+" · "+s+" porciones";
-const PIZZAS=[
- {id:"pepperoni", name:"Pepperoni", detail:"", photo:"img/pepperoni.webp"},
- {id:"hawaiana", name:"Hawaiana", detail:"", photo:"img/hawaiana.webp"},
- {id:"jamon-queso", name:"Jamón y queso", detail:"", photo:"img/jamon-queso.webp"},
- {id:"pollo-maiz", name:"Pollo y maíz", detail:"", photo:"img/pollo-maiz.webp"}
-];
-const money=n=>"$"+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
-const cart=new Map();
-const byId=id=>document.getElementById(id);
-let size=8, method="recogida";
-const CART_KEY="sdm.cart.v6", CART_TTL=24*60*60*1000;
-function restoreCart(){try{const saved=JSON.parse(localStorage.getItem(CART_KEY)||"null");if(!saved||!Number.isFinite(saved.savedAt)||Date.now()-saved.savedAt>=CART_TTL||saved.savedAt>Date.now()||!Array.isArray(saved.lines)){localStorage.removeItem(CART_KEY);return;}for(const l of saved.lines){if(!l||typeof l.id!=="string"||!Number.isInteger(l.qty)||l.qty<1||l.qty>99||![4,8].includes(l.size)||!itemInfo(l.id))continue;cartChange(l.id,l.size,l.qty);}if([4,8].includes(saved.size))size=saved.size;}catch{}}
-function saveCart(){const sr=document.getElementById("sentRef");if(sr)sr.hidden=true;try{if(!cart.size){localStorage.removeItem(CART_KEY);return;}localStorage.setItem(CART_KEY,JSON.stringify({savedAt:Date.now(),size,lines:linesFor(cart).map(({id,size,qty})=>({id,size,qty}))}));}catch{}}
-const DELIVERY_FEE=5000;
-const deliveryFee=m=>m==="domicilio"?DELIVERY_FEE:0;
-const methodLabel=m=>m==="domicilio"?"A domicilio – Zona Manzanillo":m==="botanika"?"Entrega dentro de Botánika":"Recoger en Botánika";
-function updateDelivery(){const shipping=method!=="recogida", external=method==="domicilio";byId("deliveryFields").hidden=!shipping;byId("communityField").hidden=!external;for(const id of ["community","tower","apartment"]){const field=byId(id),enabled=id==="community"?external:shipping;field.disabled=!enabled;field.required=enabled;field.setCustomValidity("");}}
+<footer class="pie-web">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAAFACAMAAABTFl9JAAAAwFBMVEUAAAD///////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMq5OnAAAAQHRSTlMA+wUv0G9OsI8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEeH0KgAAIE1JREFUeNrtXYmW67iqddD4/1/ctmRJgJA8JNUnA6y33u2qSpwcbzMINrAsKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKn8iwETvyJche/LXKh8HbvtPU4X8WkH+XHTz/xrvYrD2gcTaEKM3+RUK8seCC8ZFAiwXG5zZQdab9knwbv/f+Dm4GGSk8CqfoLyr6obHBbE7xnr7PkJ5jbOPyxIcKMafAC/48LgpUdX4/eG9o7zYVINC/Mbwmvh4VjLEejs/Dl4b1pOvKxL5wRi/0oMq8dvhu/5fHEK7pjRMj9ia2VoTIDLEaqffTX3ByaHxlq6Syw0VZhd6XQ5G7fRbqa8X7K2NHiZ1BfRbEFIiTu30+6ivCQK65lyeeX8BGI6xVSV+F/XtrXPW3dPJxx1jfoDelFhv8Puprz2bWsYvyf/N4vDVEyvC/9z7Coec8+hiC56T2NQceHXE/xZffjba4T2Xsi4hFtBcGLmkU0f8T82zvQXvhlk6Ha1HZAMdxMRQB3XE/w5ffw9eqvk8/Qzs1KUIv0n0fL5M0Gn+VkWiEGM7bTXUegP3G8zp7OLKvhMLhRjihTwDivC/wDfQaPd8uAuLlICOpIjElNgrwv8U3+28Cuffa4Z1QqrEXnX4PfC9dpSB7ugsJydpDkUR/n/xtfeTEbC4MWeHKXEz0xpp/St8w9WqD4Cb0AI8UWIUqVul1f5/tNhAde7q8+GmxDugZtq1J0kR/v/x9ct1fM0BfRZHbDibEtVI/z/5q0hSEPDM8yELM9O+BXOK8P/ggN1TKSb8fJw00w1hDbT+B3z9k/j6/NY5fTrICGug9ff4Ngdq4Q6+OQA3iYc1I9kaEWF1w38eYNmn8N0d8H5ynvKoPUHYqZH+nwOsO/gWoJIeSvyNY4TVSP9PDvgmvp4caGFGlycIt0dLI+n/xwGbW/gWBwznGl4cfmFxDmqk/48Mx53yHXLAiPUOA9Z8h3B5uoIC/Pcn4Fvl2f39G2itb2Xa98IQdlob/p8MtLuHr98VMNnltb9wG7+S2ZWL1BvR+eGdJ6Bx1l8BXDAId7jKKyoFnVbnLbWjiRI3hKsb1jjrbyPoexq0Px+GkTFj4UYvIxpAC6rKG1WF/zbF8YwDThkOUk0quSm5hY3mtMpZSb3wX0ZY8R6+Zn8vToZRDYXBmbgduXczvx2kFZGXK/AzBnpHNSQHzExxQAoqUwFapb88ZnoWfr0Cx2eSwfnt6dnoy4WAwigZYYdU2GrN4U8V2D3hgPdnww6jqL4bpjfjnj0UKi9V4HsGOjvgnMGaAjzi1LaP3bNhelL6IwW+maK0zaz2bQ1UG2UrHZkKWw2z/iSEDvcdcKgHXtdp5wnSJTLSQcOsP+NBm9s1wnrW6UiV3NqCyNqqRnpXYbXRf6HA8V6NkGUcKX69V5d5lyiSDmqjX+2CdwW+EWFBNqmRVHbDY9pV1uVCyIfvKqw2+vVlJHebpEOaEsSOIzICT+TGu/ZKq+nKPzkj3VHgBJXlgfKSp56FPAirn5UmHpaaF3ea6/iLEMvdYlFawZzmmf8ml4LL9g6fRtCuI2m3V0uBVlXh5NWt5jpeXSe8pcCxIkPe3tbpQDeONCTUezdc46rs1tUJv9hCx7ttDDtgbFh/drYg7HfIpFrBDVd/nS6rTvjFFvq6xhQHDG3qGTUCMqUyf5BgpH2z0VZPwq+20NdrsM0Bb3SNdcC7DbTZVC4A785VMNIomxU1ynq1hXY3FHh3wGiiRyC1QUKXtc6yWMqNktbJNCh99rVZjhuN/L6QKJEu4q4GR8eoOXYa4iocUTJs/ZOG0a9ywffKDOUwAyy3vCso+22s6a3Ycex4Kms3DgrwS13w1Zh1T0gmBwySi8X6uw5tcAMYJ/2kCvArXfDVu5kBTF0MTBENPwWt5Og2ttCRCSwta01nvaSHRg/CZ/atn6Qzh8v4+nai7UZ8E/+6TlGLg9oSbF3iW3LL811ZK/RqomfYMqQPT8H+6iis7W05oOIanACuoK/WeTJ1FFjqq9tgqzJakkA1eAhyMaUXzWE27CVjYbiJbm7ZUaZs5+lBFkVysrYZ8r51WxatO1/338xatq8baF/hsZTkXBXYUvVlZ+0JmIryaDWovLa57FnvbxqeuXAxRYl6UjyLsXbHHlk60i0gALhOlzbe+7zycP0P007SCjLbHTkbXZTXlPWF2Xj5kJSD36Sp3uU9k5F54L1kT+e+o4p+QTbtsOy/qq0L8xRjBG84tWadlwPC5UNS1vpimtMwvJKlsr6ekayh0bX1C6A9LF5aaDgwO4pxB++mA1t13R5M1t8BDtfwNbum4n7t9bwTNxsBu4u2jFmX5gjnTzbCIsOp2fn1iJpNx3/sT37hUYT52k970QVnxY1Li5SzVUbnnhXgCMQ81+cKzNUF4rJr+d3VoGmHDT3/8nsa24TR6i3h2gkpt5nhsw/l1JFEVigrv+G86upa+EHRNVKOW+HMOM5+IqX1K6fgHDKnULnY4PwDdZVrAJUCY1+3C8vx/VmJPwsx2a5gxdU3QgRWMr87wOdjrGygPU43uxYWm80jBNtturpumI+WtvwSp9mSQg6Mgmwn9VxfJjBirsX62XE9zzRnb/ESgJbGeAG6wtKWH8V3Eog5obqeAQ4X8PWtYFD11qPD7BoTGbJP9inLPNv38HvbM6aeFLqWoWxm4QpbJ1tl0w60lBBrW/y+//kkultCdXPXpkVqZjP3W8p1PEj817YrHMDEWoYqwJaNfZ2VntIlfM1WYO2s4NZw65Tu2pQqnz6Y5Nh8Y8fAVwzWONObT6s+1UTbvoY3ulAy87sDNh6bZQzuWctsozcwLyrV0xwC+Yf2DVPEju0seR6MCPB6yfH69t0BU9W1KGt8Xndzif9Mvbr+uX5o/JXcJSvTHXsnvBQ01F7NQMbgbD+mxERfy8mfZ8AUZSIlAZDs9iz9eKVa1J4c+0NtaTQuPhMJEx5NIydb6IiOwUMHQTIAYT/yVKvMwT04ESFPfYOosiXDwq8AzPYLnvlXIxuNMPWUzljOXSRowsycNZzyHbYLHJcQiureN7HZvcPv7b85edQ5M64QZ8bosWfLiFoOe5fkGKNr4AVF/B+qHbJxRecA9sKRuRuCQ0x/drS7BQbpDBOO81Qvrez+SohF6ebXAA7zk2ffM5YzEWvuwWTZKDbxDLQZXeVmPG2hT/pgc2rc2Sl6yDkJ5dSl6C7P7XANFwA+LC7kftCnU8eFjqHgPpvFOkmrKlp/wpxDHaRyX3UV3RfGWKd6Ey6Nci2nzvuqq+g+x9MJj6s2+iIJOheEfLikxyW7pW73pWmOc90ndKzz6VPniQRVibQNLKq6r9JgOxyMfzgW9npmIZ94RZxLewxo08mf+uATsVMG+PJ4ItZmsh2CixiD+7kV27+Mok9A1xivd/uNb/xR5TWJjjNueKsk2Kf65rXZ8x9V+6U5F7+cyP2Oen+QEYZ5bAa3LfG5kQIvMuAX3vSlhmSwgsgfIAxnYqnlmEbD63fi66Fvsjjx4cuJyQSjLw3fW056jlmKm65nkLFfA8ppjKZswOE1ob8mJmPBuS8N3+aDBiq8tQ9eN7J59MN+0C0pC6kLJneKutInWhrKbPTdnJwldYru1OZUV5Yfg8zCbN00LbNihfk7/ZfeudPjb/0dpDtipq9NZBCzzrlbXGDMRNuWYIHDQwwZi6BvWbEOpMcgf3jYp9UCfZuNcseKnCq30XwPrRZGG3kf8UoXT+o+tIe2AEFRJ6DREQ0thp+UG7EH2aeFl6JV/tLennlg+wfhG7sfxAVEF7t46G5uu04lw/nI1mfalLe2FHYuonFxMWHA0ktajy+JUQLaKvnot0yPeqJpg4v9mlHi8gKiS0qM75QthDqkfM3u0j4jJ4YAlU1fH7zCv8VzwV0Nv3ykw0iZSRjm2dknbOLDRf7Sp9aUaK/wle5xRHfHOg17KMXy3mKI5/a+YduK1DWM8vRl0PMJxi6HlTjxP9vX37pfQ/iEEiMscu94rdNHqjy+h9IPYEAvzgN4CsaG3v8+EQdmUoz0xHVbfOwvpyR/IS3/mQ3CV5UY40seBhKgOyma8zDQM6TZgQ2QxZ1REsC+cn224mQYLaDFV3JkNbG70Ir3HTr8mDbF45vcDQl1hO3V3fDskNceB+KZPX4j35aFFTSkSwphsG0mlz25nu+Q5jC2HbnftdxyFHkeKjHxld2J13f3io41269NnSuxk54/M9BRBLtnM+LhD/SvkS6vFLjCpERuv+mwBPExV+KjPEno2xuYugF0DIMyiaNhumqfGXLEKGDZd/abaBcY1ctszXQhuwPj1dNftHYJlkn4OUxdYp/YVRmJ190DafDSdpx0x0M5fiIMTQ9wZ0GhU1IYH/NNnbI2cgLkNnxTDyLAvBNBynrARNm4MqBxHhK5YMtrpHlY+F2xnwzdt6tTCHlgRN9RVBLBGLgTMBc7Ab7GTPfZOxIne5j9lYzzEO8fCID4wVzbCcB+atTrOpcGsJsB/GUbAeQk7pjqwcPk2cylgKY9jNwfsPU6/PZyf2v61SwPc+aZwJbEzAD+tqUtMI+mGRGA7rLqCzyut40U4DA3+jy+5WFCHaXmZowyELNTVYXdAsvvAHyoxI5kMvCtI9kC6BZKOjL1sKX/p6UPT4a782mZJbV8CLCXTrY54uhLCt8OsNjYOyjJgDBArU46iWJphgEsxGXyNft5t9aBuL7QzBFzOKrLQyVmYdxX7tWaK3FDmN45NCuWz8gJHi2MBDtLFHUnq8ElcdH/JsB7pbEnZ30dwB3NbK7E9Zwppm23DQq2Y0fQhZFTDY79Mm8+ITpP6kBZ5XsAd8ywvYcqfhPAAwrhNOtRECZZqSDOyOn2tBxoMD1ZhZQYiWF+Sem4fcIHy81Tvq8+wuevSFqBEc4446yHEwJi2zUPtv7eoY/tASZ5kDC+JMzzKdcArlsghH/xJwNciIh2YCwHfMsHG+V90Lw9Szu4gxCWD6WUbc6TAM+3QHwuwEBocsKDPeG+7Hur/Hw8qGT9DwH2R3MLj5i/1wAuDF6LP+sbACYHVevhYg0xJD1yF5E4A7AbThydbE68CzAnAebvD18A8PbYEnhHt25kpgU+JBkqeo5ZcARwOHpengOYk6Izt+8bzsGY5DpdNgNDChvXYHtu9uslgMO5abKHAA8SHYwUHcsE5M/XYBQhyxtWxul9coTlVbpTm6QvAGzP9YHdA5ilc1xZMPD5AGOtDMe85xHC3ESfawm/ZqLh5DVvmGiaywntOf94gGHMaLuEsBOrRU8D7O9c8zrA9ITgSF7MXH9u3wvfeLGaLfthC2Lt7uhgdgngs9e8DDDHF4Ykrk8DGKYkqkstpl6ms83nAlxLdNjjmV0L3PDBNCMa2SbVj46iMb7u2qay7oDKGKn+MH4+o8H0mubENeEGwOTfwxOfnwwwNlcXaPtiE7FlFNhw1P+QlfyoXBjP2+g07weuAyytBvoOgEmE6C5tg/WSjXanxy9lQrS5Vg/utEtqizTLDYDD2PJ8MsC0UfRS341kpB0Lr2cqnECwvNNAAhhOTyjPC1yuazD7jC8i3ZE7ES8OaDBSriOcnJGX71q+uVOAuydpdk1faIBXAZ6VEz4YYOpJzbXGOUGFQ2e4zTIrMdiuVygesConwfkOU7gRRc+zKR/MyWIUm2vfXFBh2/UkyhctqLrjY5IwHzWMrulb3fIpgGctkR8F8CEl+epgWtsTe6TUZ6krZw98AmBzeM1Kut4PPdcSHQxCx8jXg96a9+8UfrKrSsh2QI86L15AG89iluNzsPhBgV4T2rL5APA8wKw9eBADwKfNhnbXATYCwP0BeS/LtLlxe8VV6myIsvXtaAbkmkslwNuyYf4CwLEvkLVM5fa/URyf/QF74ZnDvN742t93EOvFibJc31QK6lHsbFjg3HhFfM1GnzJS68oZgMF2fZNlt2Lo83U5NgzHs/DfanLwDYC7OBq6CKfSIdNyMzSZobWZwPHJWaxfhbS93SPWdRuVFae8aNKSnMPuftrPPuQpv4ahv2Tg3zzegjvVvalvLA2h7nEoNRRmDeADpYBpL3o/biPM/mECiaA/EWxL9woBOxq+aQg2akB4cyPNHts7AHsR4BMI1xGhfIRDXEbE+yOEaysrd6mBXrIzyGko0+wrBx457hPw3r1wyL72HYCNuGMJjtCwqOkUBsZxwiqam4Sl85uRa3Ds4vzJ+MbkTMzRELXfADiijrLwOJ6kBmyQYR1HCwe8QJFOUt7UM9b3RaXlKl0dLKaxhWH2bePRGMS3lMubgg8A9rgTc9SPGHybRCrf1EFOreswluZ2DehEbbSL/JFuOK3C5RNRH0y/f0ar937PAmxIJ6a4oTDBe6Dnk2yztNmSTIs+AngZAiw+k9GUnlL2PvcBmQ4G8PXpIvMyQM4/kIm/yVQSthMYQeBgxjhuPAj9NHaYXTJ9pBf/3j2TeAo4hT+aTxgAzx2LuQ6wn61IK921fj1vuG3RN7xg/WDpOS4L0l6aFN6H+cdtujWf45/gd+kvHj5j+js/Gnh4MhltFpiuxTi9EWu6HwuEOTzdcpXJRWZ/7vveGfwftSbqzjb3mQmw4xU4beKVRyMQb6+r+cuNRvNH66NWKfEM7+WCMEsYzMLw1aSuls/i52i0rmYLZ5uE4aqE9T6j10W/6PK1o4KuvwrwSRo0fWEdHZgGFR6Hbn5IComPrx0x+Dc2OlwF2J1T4C0JZfnE3z0xFYX2fHB4Csdohgb58iEaBfi4Cmcu7ngOj9Oz0GsWYR9gWMvGA89vjiqIuO5sjYJ76qB0KcySh7Ye9pw6Pk0SFnERWpjbFfx05elZCqeoBo/bR2HqwcPR+lHPLHSYfSaO30TfTtyDxlenT7JXmlcYW/ioZyjSglMDGI54duaASmtVfc+3GJ020iz97peTcxocJ9WE5WBsvHDtrhdQkTxds/e3GkjdYaMotdDt+bA3RivNW4lU5ryq04MXxksRji10TmfYvAJ08DzYMJzin1sYvnn86x/uKTw3xIG867D03VnoMrt3kLVPz4Nzwz0rJhXx2erKPxzU+XMIA6EtHpe+m4U2fAksDM1Djbu7TVjpC9dvIKzpGGaMpd3efMLu12Hc9xMdFTvZPJpJsrjeahZDw/Ecs9ACZbP0W3HcYsWogTUliLUhNF5FWBu/LMsPIDzv3MY6PygGsAodZsaUm2nSSvdREsO3M7qnPILcQyjCv1egtxJ0Kj9zBNMQ3UwaCKHVtfJC6VQNsf1S+W/cYjfZTQhLN29oVDrfblmIW32cx9Artjk7bUaHYNyoSIcNQj52u96AM74HGvG/j9EN2WMX2l1pdOFr44P5wr0bUVj1DWIOEXMbrR9sPyPkF+sjWnVHaDxyliNmzyqE0bsD9ovwx56Uh7xHWQBg8dMcM0+/4/JZ83V+GDrCWTAsqqSdYzP3O6RUds30YZim9OgAh16Vj98Rbf/w+OD1kJbDE3JuwPYnL78tT+zKK7JfW3uUljKENsK7Rphs4/mgE7tS1FcDjVmQ+/2M07RKPgTjHidEiUyu1+LeBdPWHu2Gd/W+VSU9n7ASu91r+5eNZG3pF56tJbWrk7wXYf/CcDlly0Ia2kdQ9cKfsdBI11tTSkLACODX3+xtDBbvDkdOwfEKiSeLyuOnzis8qcTSauWQqTNsWUIwo+gKIu3BXFg0DK2GNbDQe3+XpKWxGPrAd515tLajndPLJ1S/u62+ciUmcOWx2E+G3w1wjo2cfZyQaMY5ioB6umhhoNvU62Fiofswej8hQf+n9iHlIYqUXoAy5wFKT4etvzbsKl8K8H7OCEdtfOOJ4Sgt1rSO62u726KF3q6wh7dUTcsJaemVu/6itvizLnPkJ9JJfIu0ViPk6VOx/EX68y33roTJ9hQDy+SQHPvg1nft2WFc58tQGTo/MuyZ61DDJuaCK8CRjYUoul+fu7rTdosuDFNz//huBcb9CD7a4faU8bz/euPx6dRds9CubyS3bXKAqNsN0ZK6MLKCoyEPCHWzHwHd/T68T8Q4NZ2k8GoNs0rnyTQXj+4j4roXZeostFTVyEgVPfTkfGXQ5CV5N2zuAUft3FXBfdfg2l4UdrsVfgXfMYwH1bSmWE7o9vN86EocHYJFvWsnpEWypZvR9TXRbSxT8NjxRrGWk8gj/AwB97BLaFgURDSNem9tb6FHU+2q3hFFDQIlEyei6/9DIQSf1ERyYvWLGR8Pj38qOJJxwm7RSM6yYwstDliKGdPAYmRykM71Zdo/zEIw5PXb76ylkwCUAHTBA+MYGk5ZaEdOWA1Ig0MmEHce9d3hgTP8YJE30LYVbQrvCXZXxP2DgcfQfsaHhoAMPDbFAXtxyQUjNxrc4JAUBluLQ3xN8/K398FYwRD6LssxtdCGjnJp65xatCt0ReAs62ZmYXBI8tKkB2dgWRTdSxZ66c5IZy10pGppJFJ+54JRnSQXOR1dridaaI/3WPMGcoVzluTA1T2qa9t9JBYahBALvx3EKa88EV3rGxtNAVUiIuui6OrKIiVU0T3tglHrk2yhu9n5nvM3gjSDi6almp/Pc6TbY+FZTOaEQ5JEynXKtJ5mORAUEXcfrLeu3ey4wKBhwWMYQs+97s0C9ep9n5vE2V3ChJSr3WynAMbsnH1blavgpGKiI5yfXTVBMqQIHOaC26c4lrYK7GcL4qPDB1nG7641vA5gHCKl/eCwaWfAZBnGeU1IWJByY1464OxL6QJBilhksvQjdp/VJdQy+1CnQcwBLouD014V1LwUtzuHh8oGUnfdQ+64CGshiV/2D0K4MqSG29Fu2gvow+T66LwQ01SBD7rY8sTsVFOv3Jh0R00zp1lXfH/PKcBZ+3ALIvqcvGDFk0nsjQBsE0PfL+LBG8iMiHpOMvZHiknPNaLaNaTKvEbTDiwuRbmoXhxlMCOdc2aZFcWtwbl0iEIuQvHLDGgrFRpYgJ7Jgcv+ndVAn5zokoCpRONU60PaF4hiQuuHIeO7s93H5y6cQ2aTvMNaC8SUskRzbtv26Dwfxs9eRy1Gq/MCLm5w8P3WjzhsRUalKGnBYRWHawl0Hk/2+NaRcgM68B4vyP2IKcFvM9HFLwB2sp8IG17cGxQaGTvpGaLvecoWS6/k3a/GYLgQhdAZmO/qUXyvjIOwbElkt6YXn3y4MiFMoxfyJqS7wnCEbPth0vosTat2mqk8qDcE0lXatMR6llUKRsobysZ7mQKM26pyQyEayfWYDrRmOwI+Ywr0P2bOm4gnKqe+r/xzVcntF44QY7q54HJpRxwfXprLrLV2/9j8GTEztGaTxhPRP5Bh5Yrh8URt2jLfq+HrJy6jWj1p0IdTLPA0XNwom+MiUW842lnk751k940mefPpGmin4cF1h7PAVT6C53vhmdRbqKLyayOoVFR+KFPtghIl3i8c5iFMF70KP8kXiGh2zWgKXX+xkY0XYvNF2vMy/kObesYX0P8UvRJec4E1u2TtnTQvXP5zo24NXqyhQE4pum1ZWaWtObezIF2W/JORfioNgOgC24/rVLt6773zgglPb/D4g9BSlnR5U9Mn6eqmXn29Ymv8XeevRfTNPeo/XPtgTe1TWxMcaRJIfUX+ZuSHb3UqlX/jar81pU/QPnvyUyAt2iUHbVHvte/3f6AyhMcfFJtVt5jOZ2mG29Q2/VLxtx7K12Dkyli4W23cWm2QMISi/8XF/9zFaSstpgG85XwbCuQnl0uyrQe/XmBZ8G2kRfyl2fDc69cAtpgqaUiDU8AlqQbwXt2wts5AK5+7X9E28lYqXaSRea2zNbLexo8D+OyewAzpVmyJGOB8gVjuUfkpQhm44OrEtHoBxwDeoeo8MqTxk66ol9/+23Puq1/w1f0OOQI4EQRW6+ADLBjgzPRxefqKRxNA0hMBpI0Y/RQWuHP73jhkAgRwum8MYDSHjswNLQCXks1+AS8B7NZWTaH9O18AlZZdM5L5bgey0qPR9irAGUbOnIdiEsL+hSMCODAj7lBDDAcY/j4mfbpeG6fSxrNu/+yd08Q12OJ5OWAbPTXidoPtLTE2Ixpae9JqxSX3VjS4PUaRjuswvn1WSJQ7j3gEIcdmNv2BGJI6wSXZlwTb/n23rQFbdz/Uq4b1z3UQDwP48Pb96/2Jg+XY0lodaAR1oAAvkfemsIYCCyTIiq0nv/lCD6FnH+8azAbXlbPq5ilNw7sCHAcAL0OAqzXfWhhsAhmqJ3eVzJuDLOK2Dm/fP+556Zrax99wj5H2nRkN4GKg6VC6BrYnLZ4b8X3pAC7RlzsCeHsV9tvbz+3x2T43MA1edvuCzt8BuWm7ZNJeM9H7IJbmY1LQGJEGH7L0Hu+zIbNboSOIIVFM5WXEEkXv5wg0pLD+VABGFwjtmIRvtLzPqgPYuaaxtNEkXz3RmAdBlhODrJgDsxZkmT3SqtrfvEz62eLU3An9+McrnOBoEqV17MmHZn0zwLsZ3mMb6Sd0TEr6wW500qCVQmE7G00BThbVlo/d7vX6JsdP2aNjUrvXxADjv+R/VOZ91jBs+2bVLAAbDwQQDwZ5vgEn82SY3zSYARxINiJKPwVk1SM7j+5OckkTheMRwNkDAOwxdYYLf49ghERHqCz4JY8VrmbeNvpuMdGZkwktkky/CKTNGBa4ePve95wEaGW3QXDvP6X0XpLdMko/7Yq5vWUNg/ye+jP7kgxIL0h/MV220nuUfDR5hXQecpeyiolDl19h8sfWaG89njXeX86R8n/HxtlrydPyj6r/to2bZfJntF/4Qtc6l8V+A4jf4hGEl45OvVxseOLLvL0G3+U43SsX4hIf/w+QV36wDRH40uQV/IbeLBdK32wZVDxVVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFTeQ/4DsV7SIE7Zlc4AAAAASUVORK5CYII=" alt="Serena di Mare" width="96" height="64">
+<p>Pizza artesanal · Botánika, Serena del Mar</p>
+<p><a href="https://wa.me/573005041533" target="_blank" rel="noopener">WhatsApp 300 504 1533</a></p>
+<p class="pie-peq">Precios en pesos colombianos. Entregas de 6:30 a 9:00 p. m.</p>
+</footer>
+</div>
 
-function subtotal(lines){return lines.reduce((sum,l)=>sum+l.qty*PRICES[l.size],0);}
-function linesFor(map){return [...map.values()].filter(l=>l.qty>0);}
-// Mitad y mitad: id "mitad:<sabor>+<sabor>", en el orden de la carta para que la misma combinación se sume.
-function halfId(a,b){const ia=PIZZAS.findIndex(p=>p.id===a),ib=PIZZAS.findIndex(p=>p.id===b);if(ia<0||ib<0||ia===ib)return "";return "mitad:"+(ia<ib?a+"+"+b:b+"+"+a);}
-function itemInfo(id){
- if(id.startsWith("mitad:")){const[a,b]=id.slice(6).split("+");const pa=PIZZAS.find(p=>p.id===a),pb=PIZZAS.find(p=>p.id===b);if(!pa||!pb||a===b||halfId(a,b)!==id)return null;return{name:"Mitad "+pa.name+" / mitad "+pb.name,half:true};}
- const p=PIZZAS.find(x=>x.id===id);return p?{name:p.name,half:false}:null;
-}
-function cartChange(id,s,delta){const info=itemInfo(id);if(!info||!Object.prototype.hasOwnProperty.call(PRICES,s))return 0;const k=id+":"+s;const qty=Math.max(0,Math.min(99,(cart.get(k)?.qty||0)+delta));if(qty)cart.set(k,{id,name:info.name,size:s,qty,half:info.half});else cart.delete(k);return qty;}
-function whatsapp(lines,m,details){
- if(!lines.length)return "";
- const shipping=m!=="recogida", fee=deliveryFee(m);
- const total=subtotal(lines)+fee,donde=[details.tower&&details.tower!=="N/A"?"torre "+details.tower:"",details.apartment?"apto "+details.apartment:""].filter(Boolean).join(", ");
- const message=["¡Hola, Serena di Mare! Soy "+details.name+" y quiero pedir:","",...lines.map(l=>"• "+l.qty+" "+l.name+" · "+SIZE_NAMES[l.size].toLowerCase()+(l.qty>1?"s":"")),"",
-  "Total: "+money(total)+(fee?" (incluye domicilio)":""),
-  m==="recogida"?"Paso a recoger a Botánika":m==="botanika"?"Entrega en Botánika: "+donde:"Domicilio: "+details.community+(donde?", "+donde:""),
-  "Pago: "+details.pay.toLowerCase(),...(details.notes?["Nota: "+details.notes]:[]),"",
-  "Pedido #"+details.ref+({anticipado:" · para despachar desde las 6:30 p. m.",cerrado:" · lo envío después del cierre"}[servicePhase()]||"")].join("\n");
- return "https://wa.me/"+WA+"?text="+encodeURIComponent(message);
-}
-/* Pedido al OS: la carta nunca espera respuesta; WhatsApp se abre igual aunque falle la red. */
+<dialog class="hoja" id="arma" aria-labelledby="armaT"><div class="hoja-in">
+<div class="hoja-h"><h2 id="armaT">Arma tu pizza</h2><button class="x" type="button" data-cerrar aria-label="Cerrar">×</button></div>
+<div class="vista" aria-live="polite">
+<div class="foto-p" aria-hidden="true"><img id="fotoA" alt="" width="360" height="360"><img id="fotoB" class="b" alt="" width="360" height="360" hidden><span class="corte" id="corte" hidden></span></div>
+<div class="vista-t"><h3 id="vNombre"></h3><p id="vPorciones"></p><strong id="vPrecio"></strong></div>
+</div>
+<p class="lbl">Tamaño</p>
+<div class="opc dos" id="tamanos">
+<button type="button" class="op" data-t="4"><b>Pequeña</b><small>4 porciones · $25.000</small></button>
+<button type="button" class="op" data-t="8"><b>Mediana</b><small>8 porciones · $35.000</small></button>
+</div>
+<p class="lbl">Sabor</p>
+<div class="opc cuatro" id="saborA"></div>
+<p class="lbl">¿Mitad y mitad? Elige la otra mitad</p>
+<div class="opc dos" id="saborB"></div>
+<p class="lbl">Cantidad</p>
+<div class="cant"><button type="button" id="menos" aria-label="Una menos">−</button><output id="cantidad" aria-live="polite">1</output><button type="button" id="mas" aria-label="Una más">+</button></div>
+<div class="pie"><button type="button" class="go" id="agregar">Agregar</button></div>
+</div></dialog>
+
+<dialog class="hoja" id="pedido" aria-labelledby="pedidoT"><div class="hoja-in">
+<form id="form" novalidate>
+<div id="paso">
+<div class="hoja-h"><h2 id="pedidoT">Tu pedido</h2><button class="x" type="button" data-cerrar aria-label="Cerrar">×</button></div>
+<ul class="lineas" id="lineas"></ul>
+<button type="button" class="op" id="otra" style="width:100%;margin-top:10px">+ Agregar otra pizza</button>
+<p class="lbl">¿Cómo la recibes?</p>
+<div class="opc" id="modos">
+<button type="button" class="op" data-m="recogida"><b>Pick Up</b><small>Recoges en Botánika</small></button>
+<button type="button" class="op" data-m="botanika"><b>Entrega en Botánika</b><small>Gratis a tu apartamento</small></button>
+<button type="button" class="op" data-m="domicilio"><b>Domicilio Zona Manzanillo</b><small>$5.000</small></button>
+</div>
+<label class="campo">Tu nombre<input id="nombre" autocomplete="given-name" maxlength="80" placeholder="Ej. Camila" required></label>
+<label class="campo">Celular (WhatsApp)<input id="celular" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="Ej. 300 123 4567" required></label>
+<label class="hp" aria-hidden="true">No llenar<input id="website" tabindex="-1" autocomplete="off"></label>
+<label class="campo" id="campoConjunto" hidden>Conjunto<input id="conjunto" maxlength="80" placeholder="Ej. Inawa"></label>
+<div class="fila" id="campoApto" hidden><label class="campo">Torre<input id="torre" maxlength="40" placeholder="Ej. 2"></label><label class="campo">Apto o casa<input id="apto" maxlength="40" placeholder="Ej. 403"></label></div>
+<p class="lbl">¿Cómo pagas?</p>
+<div class="opc dos" id="pagos">
+<button type="button" class="op" data-p="Transferencia"><b>Transferencia</b></button>
+<button type="button" class="op" data-p="Efectivo"><b>Efectivo</b></button>
+</div>
+<label class="campo">Nota (opcional)<textarea id="nota" maxlength="250" placeholder="Ej. sin orégano"></textarea></label>
+<div class="totales"><div><span>Pizzas</span><span id="tSub">$0</span></div><div><span>Entrega</span><span id="tEnt">—</span></div><div class="t"><span>Total</span><span id="tTot">$0</span></div></div>
+<p class="aviso" id="avisoFase" hidden></p>
+<p class="aviso" id="error" role="alert" hidden></p>
+<button type="submit" class="go">Enviar pedido por WhatsApp</button>
+</div>
+<div class="listo" id="listo" hidden>
+<h2>¡Listo!</h2>
+<p>Te abrimos WhatsApp con tu pedido. Solo toca <b>Enviar</b> y te confirmamos por ahí.</p>
+<span class="ref" id="refTxt"></span>
+<button type="button" class="go" id="terminar">Volver al menú</button>
+</div>
+</form>
+</div></dialog>
+
+<script>
+"use strict";
+const WA="573005041533";
 const OS_URL="https://script.google.com/macros/s/AKfycbytOwQdceokBYKlxL0SQEPzYUVzD0b-u1SliJ0-c1p7ldgAG9x569xS_VqiReXgtWeZ/exec";
-const REF_ABC="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-function phoneDigits(v){let d=String(v||"").replace(/\D/g,"");if(d.length===12&&d.startsWith("57"))d=d.slice(2);return /^3\d{9}$/.test(d)?d:"";}
-function randomRef(){const b=new Uint8Array(5);crypto.getRandomValues(b);return [...b].map(x=>REF_ABC[x%REF_ABC.length]).join("");}
-let lastSent=null;
-function orderRef(lines,m,d,phone){
- // El mismo pedido enviado dos veces conserva su referencia y no se duplica en el OS.
- const sig=JSON.stringify([lines.map(l=>[l.id,l.size,l.qty]),m,d.name,d.community,d.tower,d.apartment,d.pay,d.notes,phone]);
- if(lastSent&&lastSent.sig===sig)return lastSent;
- const ref=randomRef();lastSent={sig,ref,key:"web-"+ref+"-"+Date.now().toString(36)};return lastSent;
+const PRICES={4:25000,8:35000},SIZE_NAMES={4:"Pequeña",8:"Mediana"},FEES={recogida:0,botanika:0,domicilio:5000};
+const PIZZAS=[{id:"pepperoni",name:"Pepperoni"},{id:"hawaiana",name:"Hawaiana"},{id:"jamon-queso",name:"Jamón y queso"},{id:"pollo-maiz",name:"Pollo y maíz"}];
+const OPENS=18*60+30,CLOSES=21*60;
+const $=id=>document.getElementById(id);
+const money=n=>"$"+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const nombreDe=id=>PIZZAS.find(p=>p.id===id).name;
+const cart=new Map();
+let arma={t:8,a:"pepperoni",b:"",q:1},modo="",pago="",enviado=null;
+
+function fase(){const p=new Intl.DateTimeFormat("en-GB",{timeZone:"America/Bogota",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+ const m=Number(p.find(x=>x.type==="hour").value)*60+Number(p.find(x=>x.type==="minute").value);return m<OPENS?"anticipado":m<CLOSES?"abierto":"cerrado";}
+function pintarFase(){$("fase").textContent={anticipado:"Recibiendo pedidos",abierto:"Abierto · Pick Up y domicilio",cerrado:"Cerrado por hoy"}[fase()];}
+
+function idLinea(a,b){if(!b)return a;const ia=PIZZAS.findIndex(p=>p.id===a),ib=PIZZAS.findIndex(p=>p.id===b);return "mitad:"+(ia<ib?a+"+"+b:b+"+"+a);}
+function nombreLinea(id){if(id.startsWith("mitad:")){const[a,b]=id.slice(6).split("+");return "Mitad "+nombreDe(a)+" / mitad "+nombreDe(b);}return nombreDe(id);}
+function lineas(){return[...cart.entries()].map(([k,q])=>{const[id,t]=k.split("|");return{id,size:Number(t),qty:q,name:nombreLinea(id)};});}
+const subtotal=ls=>ls.reduce((s,l)=>s+l.qty*PRICES[l.size],0);
+const nPizzas=()=>[...cart.values()].reduce((a,b)=>a+b,0);
+
+/* Hoja "Arma tu pizza" */
+function abrirArma(a,b){PIZZAS.forEach(p=>["pequena","mediana"].forEach(t=>{const i=new Image();i.src="/img/"+p.id+"-"+t+"-sq.webp";}));arma={t:arma.t||8,a:a||"pepperoni",b:b||"",q:1};pintarArma();$("arma").showModal();}
+function boton(cls,attrs,html,onclick){const e=document.createElement("button");e.type="button";e.className=cls;for(const k in attrs)e.setAttribute(k,attrs[k]);e.innerHTML=html;e.onclick=onclick;return e;}
+function pintarArma(){
+ $("tamanos").querySelectorAll("[data-t]").forEach(e=>e.setAttribute("aria-pressed",String(Number(e.dataset.t)===arma.t)));
+ $("saborA").replaceChildren(...PIZZAS.map(p=>boton("op sab",{"aria-pressed":String(p.id===arma.a)},'<img src="/img/'+p.id+'-pequena-mini.webp" alt="">'+p.name,()=>{arma.a=p.id;if(arma.b===p.id)arma.b="";pintarArma();})));
+ $("saborB").replaceChildren(boton("op",{"aria-pressed":String(!arma.b)},"<b>Entera</b><small>Toda "+nombreDe(arma.a)+"</small>",()=>{arma.b="";pintarArma();}),
+  ...PIZZAS.filter(p=>p.id!==arma.a).map(p=>boton("op",{"aria-pressed":String(p.id===arma.b)},"<b>"+p.name+"</b><small>la otra mitad</small>",()=>{arma.b=p.id;pintarArma();})));
+ const tam=arma.t===4?"pequena":"mediana";
+ $("fotoA").src="/img/"+arma.a+"-"+tam+"-sq.webp";
+ $("fotoB").hidden=$("corte").hidden=!arma.b;if(arma.b)$("fotoB").src="/img/"+arma.b+"-"+tam+"-sq.webp";
+ $("vNombre").textContent=arma.b?nombreDe(arma.a)+" + "+nombreDe(arma.b):nombreDe(arma.a);
+ $("vPorciones").textContent=SIZE_NAMES[arma.t]+" · "+arma.t+" porciones"+(arma.b?" · "+arma.t/2+" de cada sabor":"");
+ $("vPrecio").textContent=money(PRICES[arma.t]);
+ $("cantidad").textContent=arma.q;$("menos").disabled=arma.q<=1;
+ $("agregar").textContent="Agregar "+(arma.q>1?arma.q+" ":"")+"· "+money(arma.q*PRICES[arma.t]);
 }
-function sendToOS(pedido){
- try{const body=JSON.stringify({accion:"solicitud",pedido});
-  if(window.fetch)fetch(OS_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body}).catch(()=>{});
-  else if(navigator.sendBeacon)navigator.sendBeacon(OS_URL,new Blob([body],{type:"text/plain"}));
- }catch(e){}
+$("tamanos").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){arma.t=Number(b.dataset.t);pintarArma();}});
+$("menos").onclick=()=>{if(arma.q>1){arma.q--;pintarArma();}};
+$("mas").onclick=()=>{if(arma.q<10){arma.q++;pintarArma();}};
+$("agregar").onclick=()=>{const k=idLinea(arma.a,arma.b)+"|"+arma.t;cart.set(k,Math.min(20,(cart.get(k)||0)+arma.q));enviado=null;$("arma").close();pintarBarra();};
+document.querySelectorAll("[data-sabor]").forEach(b=>b.onclick=()=>abrirArma(b.dataset.sabor,""));
+$("abrirMitad").onclick=()=>abrirArma("pepperoni","hawaiana");
+
+/* Barra inferior */
+function pintarBarra(){const n=nPizzas(),p=$("principal"),tip=$("tip");
+ if(n){p.innerHTML="<b>Ver mi pedido · "+n+"</b>&nbsp;<small>"+money(subtotal(lineas()))+"</small>";tip.textContent="Toca otra pizza para sumarla";}
+ else{p.innerHTML='Pedir ahora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>';tip.textContent="Toca una pizza para pedirla";}}
+$("principal").onclick=()=>{if(nPizzas())abrirPedido();else abrirArma();};
+
+/* Hoja "Tu pedido" */
+function abrirPedido(){$("paso").hidden=false;$("listo").hidden=true;$("error").hidden=true;pintarPedido();$("pedido").showModal();}
+function pintarPedido(){
+ $("error").hidden=true;const ls=lineas();
+ $("lineas").replaceChildren(...ls.map(l=>{const li=document.createElement("li"),k=l.id+"|"+l.size;
+  li.innerHTML='<div class="nom"></div><div class="mini"><button type="button" aria-label="Quitar una">−</button><span></span><button type="button" aria-label="Agregar una">+</button></div>';
+  li.querySelector(".nom").innerHTML="";li.querySelector(".nom").append(l.name,Object.assign(document.createElement("small"),{textContent:SIZE_NAMES[l.size]+" · "+money(PRICES[l.size])}));
+  li.querySelector("span").textContent=l.qty;
+  const[m,p]=li.querySelectorAll("button");m.onclick=()=>{const q=cart.get(k)-1;if(q>0)cart.set(k,q);else cart.delete(k);enviado=null;pintarBarra();if(!cart.size)$("pedido").close();else pintarPedido();};
+  p.onclick=()=>{cart.set(k,Math.min(20,cart.get(k)+1));enviado=null;pintarBarra();pintarPedido();};return li;}));
+ $("modos").querySelectorAll("[data-m]").forEach(e=>e.setAttribute("aria-pressed",String(e.dataset.m===modo)));
+ $("pagos").querySelectorAll("[data-p]").forEach(e=>e.setAttribute("aria-pressed",String(e.dataset.p===pago)));
+ $("campoConjunto").hidden=modo!=="domicilio";$("campoApto").hidden=!(modo==="domicilio"||modo==="botanika");
+ const sub=subtotal(ls),fee=modo?FEES[modo]:0;
+ $("tSub").textContent=money(sub);$("tEnt").textContent=!modo?"Elige cómo la recibes":fee?money(fee):"Gratis";$("tTot").textContent=money(sub+fee);
+ const f=fase();$("avisoFase").hidden=f==="abierto";
+ $("avisoFase").textContent=f==="anticipado"?"Ya estamos recibiendo pedidos. Despachamos a partir de las 6:30 p. m.":"Por hoy ya cerramos. Si lo envías ahora, te confirmamos por WhatsApp.";
 }
-function make(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
-function uiIcon(name){
- const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg"),path=document.createElementNS(NS,"path");
- const shapes={plus:"M12 6v12M6 12h12",minus:"M6 12h12"};
- for(const [k,v] of Object.entries({class:"ui-icon",viewBox:"0 0 24 24",width:"24",height:"24",fill:"none",stroke:"currentColor","stroke-width":"1.55","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true",focusable:"false"}))svg.setAttribute(k,v);
- path.setAttribute("d",shapes[name]);svg.append(path);return svg;
-}
-function renderMenu(){
- const rows=[];
- PIZZAS.forEach((p,index)=>{
-  const row=make("article","pizza pizza-v62"), num=make("span","num",String(index+1).padStart(2,"0"));num.setAttribute("aria-hidden","true");
-  const box=make("div","item-detail"), info=make("div");info.append(make("h3","",p.name));if(p.detail)info.append(make("p","pizza-desc",p.detail));
-  let fig=null;
-  if(p.photo){fig=make("figure","pz-photo");const img=make("img");img.src=p.photo;img.width=800;img.height=600;img.decoding="async";
-   img.alt=p.name+", pizza mediana de 8 porciones";if(index===0){img.loading="eager";img.setAttribute("fetchpriority","high");}else img.loading="lazy";
-   img.addEventListener("load",()=>fig.classList.add("is-loaded"));img.addEventListener("error",()=>fig.remove());
-   fig.append(img,make("figcaption","","En la foto: mediana · 8 porciones"));}
-  box.append(info);
-  const sizes=make("div","size-rows");sizes.setAttribute("role","group");sizes.setAttribute("aria-label","Tamaños de "+p.name);
-  for(const s of [4,8]){
-   const r=make("div","size-row");r.dataset.key=p.id+":"+s;
-   const lab=make("div","size-row-label");lab.append(make("strong","",SIZE_NAMES[s]),make("small","",s+" porciones"));
-   if(p.photo){const mini=make("img","size-thumb");mini.src="img/"+p.id+"-"+(s===4?"pequena":"mediana")+"-mini.webp";mini.width=mini.height=88;mini.loading="lazy";mini.decoding="async";mini.alt="";mini.addEventListener("error",()=>mini.remove());r.classList.add("has-thumb");r.append(mini);}
-   const controls=make("div","menu-controls");
-   const minus=make("button","menu-minus"),qty=make("span","menu-qty"),plus=make("button","menu-plus");
-   minus.type=plus.type="button";minus.append(uiIcon("minus"));plus.append(uiIcon("plus"),make("span","menu-add-text","Agregar"));
-   minus.setAttribute("aria-label","Quitar "+p.name+" — "+sizeLabel(s));plus.setAttribute("aria-label","Agregar "+p.name+" — "+sizeLabel(s));
-   for(const [button,delta] of [[minus,-1],[plus,1]])button.addEventListener("click",()=>{const count=cartChange(p.id,s,delta);saveCart();refresh();byId("live").textContent="En tu pedido: "+count+" de "+p.name+", "+sizeLabel(s)+".";if(delta<0&&!count)plus.focus();});
-   controls.append(minus,qty,plus);r.append(lab,make("span","size-row-price",money(PRICES[s])),controls);sizes.append(r);
-  }
-  if(fig)row.append(fig);row.append(num,box,sizes);rows.push(row);
- });
- rows.push(renderHalf());
- byId("menu").replaceChildren(...rows);
-}
-const half={size:8,a:"",b:""};
-function renderHalf(){
- const row=make("article","pizza pizza-v62 half-card");row.id="mitad";
- const num=make("span","num","½");num.setAttribute("aria-hidden","true");
- const box=make("div","item-detail"),info=make("div");info.append(make("h3","","Mitad y mitad"),make("p","pizza-desc","Dos sabores en una pizza, al mismo precio."));box.append(info);
- const body=make("div","half-body");
- const prev=make("div","half-preview");prev.setAttribute("aria-hidden","true");
- const imgA=make("img","half-a"),imgB=make("img","half-b");for(const im of [imgA,imgB]){im.alt="";im.loading="lazy";im.decoding="async";im.width=im.height=360;}
- const lblA=make("span","half-lbl half-lbl-a","Primera mitad"),lblB=make("span","half-lbl half-lbl-b","Segunda mitad");
- prev.append(imgA,imgB,make("i","half-line"),lblA,lblB);
- const step=(n,t)=>{const h=make("p","half-step");h.append(make("b","",String(n)),t);return h;};
- const group=(label)=>{const g=make("div","half-options");g.setAttribute("role","group");g.setAttribute("aria-label",label);return g;};
- const gs=group("Tamaño de la pizza mitad y mitad"),ga=group("Sabor de la primera mitad"),gb=group("Sabor de la segunda mitad");
- const opt=(g,txt,sub,on)=>{const b=make("button","half-opt");b.type="button";b.append(make("strong","",txt));if(sub)b.append(make("small","",sub));b.addEventListener("click",on);g.append(b);return b;};
- const sizeBtns=[4,8].map(sz=>opt(gs,SIZE_NAMES[sz],(sz/2)+" + "+(sz/2)+" porciones · "+money(PRICES[sz]),()=>{half.size=sz;paint();}));
- const aBtns=PIZZAS.map(p=>opt(ga,p.name,"",()=>{half.a=p.id;if(half.b===p.id)half.b="";paint();}));
- const bBtns=PIZZAS.map(p=>opt(gb,p.name,"",()=>{if(p.id!==half.a){half.b=p.id;paint();}}));
- const add=make("button","btn half-add");add.type="button";
- const note=make("p","half-note");note.setAttribute("aria-live","polite");
- add.addEventListener("click",()=>{const id=halfId(half.a,half.b);if(!id)return;const n=cartChange(id,half.size,1);saveCart();refresh();
-  note.textContent="Agregada. En tu pedido: "+n+" × "+itemInfo(id).name+" ("+SIZE_NAMES[half.size]+").";byId("live").textContent=note.textContent;});
- function paint(){
-  sizeBtns.forEach((b,i)=>b.setAttribute("aria-pressed",String([4,8][i]===half.size)));
-  aBtns.forEach((b,i)=>b.setAttribute("aria-pressed",String(PIZZAS[i].id===half.a)));
-  bBtns.forEach((b,i)=>{const id=PIZZAS[i].id;b.setAttribute("aria-pressed",String(id===half.b));b.disabled=id===half.a;});
-  const t=half.size===4?"pequena":"mediana",pa=PIZZAS.find(p=>p.id===half.a),pb=PIZZAS.find(p=>p.id===half.b);
-  imgA.hidden=!pa;imgB.hidden=!pb;if(pa)imgA.src="img/"+pa.id+"-"+t+"-sq.webp";if(pb)imgB.src="img/"+pb.id+"-"+t+"-sq.webp";
-  lblA.textContent=pa?pa.name:"Primera mitad";lblB.textContent=pb?pb.name:"Segunda mitad";
-  const ok=!!(pa&&pb);add.disabled=!ok;
-  add.textContent=ok?"Agregar · "+money(PRICES[half.size]):"Elige los dos sabores";
-  add.setAttribute("aria-label",ok?"Agregar mitad "+pa.name+" y mitad "+pb.name+", "+sizeLabel(half.size):"Elige los dos sabores para agregar");
- }
- body.append(prev,step(1,"Elige el tamaño"),gs,step(2,"Primera mitad"),ga,step(3,"Segunda mitad"),gb,add,note);
- row.append(num,box,body);paint();return row;
-}
-function refreshMenuQuantities(){document.querySelectorAll(".size-row").forEach(el=>{const n=cart.get(el.dataset.key)?.qty||0;el.classList.toggle("has-qty",!!n);el.querySelector(".menu-minus").hidden=!n;const qty=el.querySelector(".menu-qty");qty.hidden=!n;qty.textContent=String(n);const plus=el.querySelector(".menu-plus");plus.classList.toggle("is-empty",!n);plus.querySelector(".menu-add-text").hidden=!!n;plus.disabled=n>=99;});}
-function refresh(focus){
- refreshMenuQuantities();
- const lines=linesFor(cart), amount=subtotal(lines), count=lines.reduce((n,l)=>n+l.qty,0);
- byId("count").textContent=count+" "+(count===1?"pizza":"pizzas");
- byId("subtotal").textContent=money(amount);byId("receiptTotal").textContent=money(amount);byId("review").disabled=!count;
- byId("send").disabled=!count;byId("clearCart").hidden=!count;
- const fee=deliveryFee(method);byId("finalSubtotal").textContent=money(amount);byId("feeLabel").textContent=method==="recogida"?"Recogida":method==="botanika"?"Entrega en Botánika":"Domicilio Zona Manzanillo";byId("deliveryFee").textContent=fee?money(fee):"Gratis";byId("grandTotal").textContent=money(amount+fee);
-  byId("hint").textContent=method==="domicilio"?"Domicilios únicamente a otros conjuntos de Zona Manzanillo, Serena del Mar. Confirma cobertura y tiempo por WhatsApp.":method==="botanika"?"Entrega gratuita dentro de Botánika. Confirma disponibilidad y tiempo por WhatsApp.":"Confirma disponibilidad y horario de recogida por WhatsApp.";
- const dest=byId("lines");dest.replaceChildren();
- if(!count)dest.append(make("p","hint","Tu pedido está vacío. Vuelve a la carta para agregar una pizza."));
- for(const l of lines){
-  const row=make("div","line"), info=make("div"), controls=make("div","qty");
-  info.append(make("strong","",l.name),make("small","",sizeLabel(l.size)+" · "+money(l.qty*PRICES[l.size])));
-  for(const op of [-1,1]){
-   const b=make("button");b.append(uiIcon(op<0?"minus":"plus"));b.type="button";b.dataset.focus=l.id+":"+l.size+":"+op;
-   b.setAttribute("aria-label",(op<0?"Quitar una ":"Agregar una ")+l.name+" — "+sizeLabel(l.size));
-   b.addEventListener("click",()=>{cartChange(l.id,l.size,op);saveCart();refresh(b.dataset.focus);});
-   controls.append(b);
-   if(op<0)controls.append(make("span","",String(l.qty)));
-  }
-  row.append(info,controls);dest.append(row);
- }
- if(focus){([...dest.querySelectorAll("button")].find(b=>b.dataset.focus===focus)||dest.querySelector("button")||byId("close")).focus();}
-}
-function connect(){
- restoreCart();
- document.querySelectorAll('[name="method"]').forEach(x=>x.addEventListener("change",()=>{method=x.value;updateDelivery();refresh();}));
- updateDelivery();
- byId("clearCart").addEventListener("click",()=>{if(!window.confirm("¿Quieres vaciar tu carrito?"))return;cart.clear();saveCart();refresh();byId("receipt").close();});
- const form=byId("orderForm");
- for(const id of ["customerName","customerPhone","community","tower","apartment"]){const field=byId(id);field.addEventListener("input",()=>field.setCustomValidity(""));}
- form.addEventListener("submit",event=>{event.preventDefault();const lines=linesFor(cart);if(!lines.length)return;
-  const ids=method==="domicilio"?["customerName","community","tower","apartment"]:method==="botanika"?["customerName","tower","apartment"]:["customerName"];
-  for(const id of ids){const field=byId(id);if(!field.value.trim()){field.setCustomValidity("Completa este campo, por favor.");field.reportValidity();return;}}
-  const phone=phoneDigits(byId("customerPhone").value);if(!phone){const field=byId("customerPhone");field.setCustomValidity("Escribe tu celular de 10 dígitos, empieza por 3.");field.reportValidity();return;}
-  if(method==="domicilio"&&byId("community").value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z]/g,"").match(/botanika|botanica/)){const field=byId("community");field.setCustomValidity("Para Botánika, selecciona Entrega en Botánika (gratis).");field.reportValidity();return;}
-  const details={name:byId("customerName").value.trim(),community:method==="botanika"?"Botánika":byId("community").value.trim(),tower:byId("tower").value.trim(),apartment:byId("apartment").value.trim(),pay:form.querySelector('[name="payMethod"]:checked').value,notes:byId("notes").value.trim()};
-  const sent=orderRef(lines,method,details,phone);details.ref=sent.ref;
-  const target=whatsapp(lines,method,details);if(!target)return;
-  sendToOS({ref:sent.ref,idem_key:sent.key,nombre:details.name,celular:phone,method,conjunto:details.community,torre:details.tower,apto:details.apartment,pago:details.pay,notas:details.notes,website:byId("website").value,lines:lines.map(l=>({id:l.id,size:l.size,qty:l.qty}))});
-  const a=document.createElement("a");a.href=target;a.target="_blank";a.rel="noopener noreferrer";document.body.append(a);a.click();a.remove();
-  const box=byId("sentRef");box.replaceChildren("Tu pedido es el ",make("b","","#"+sent.ref),". Abrimos WhatsApp con el mensaje listo: solo toca Enviar. Te confirmamos por ahí.");box.hidden=false;
- });
- byId("review").addEventListener("click",()=>{byId("receipt").showModal();});
- byId("close").addEventListener("click",()=>byId("receipt").close());
- byId("continue").addEventListener("click",()=>byId("receipt").close());
- if(PAYMENT_KEY.trim()){
-  byId("payment").hidden=false;byId("payKey").textContent=PAYMENT_KEY;
-  byId("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(PAYMENT_KEY);byId("copyStatus").textContent=" Llave copiada.";}catch{byId("copyStatus").textContent=" Selecciona y copia la llave.";}});
- }
- renderMenu();refresh();
- document.documentElement.classList.add("enhanced");
-}
-connect();
-initWelcome();
+$("modos").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b){modo=b.dataset.m;pintarPedido();}});
+$("pagos").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){pago=b.dataset.p;pintarPedido();}});
+$("otra").onclick=()=>{$("pedido").close();abrirArma();};
+document.querySelectorAll("[data-cerrar]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+document.querySelectorAll("dialog.hoja").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close();}));
+
+function celular(v){let d=String(v||"").replace(/\D/g,"");if(d.length===12&&d.startsWith("57"))d=d.slice(2);return /^3\d{9}$/.test(d)?d:"";}
+function ref(){const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789",b=new Uint8Array(5);crypto.getRandomValues(b);return[...b].map(x=>A[x%A.length]).join("");}
+function falta(msg,el){$("error").textContent=msg;$("error").hidden=false;if(el){el.focus();el.scrollIntoView({block:"center",behavior:"smooth"});}}
+$("form").addEventListener("submit",e=>{e.preventDefault();$("error").hidden=true;
+ const ls=lineas();if(!ls.length)return;
+ if(!modo)return falta("Elige cómo recibes tu pedido.",$("modos").querySelector("button"));
+ const nombre=$("nombre").value.trim();if(!nombre)return falta("Escribe tu nombre.",$("nombre"));
+ const cel=celular($("celular").value);if(!cel)return falta("Escribe tu celular de 10 dígitos, empieza por 3.",$("celular"));
+ const conjunto=modo==="botanika"?"Botánika":$("conjunto").value.trim(),torre=$("torre").value.trim(),apto=$("apto").value.trim();
+ if(modo==="domicilio"){if(!conjunto)return falta("Escribe tu conjunto.",$("conjunto"));
+  if(/botanika|botanica/.test(conjunto.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()))return falta("Si vives en Botánika, elige Entrega en Botánika: es gratis.",$("modos").querySelector('[data-m="botanika"]'));}
+ if(modo!=="recogida"){if(!torre)return falta("Escribe tu torre (o N/A).",$("torre"));if(!apto)return falta("Escribe tu apartamento o casa.",$("apto"));}
+ if(!pago)return falta("Elige cómo pagas.",$("pagos").querySelector("button"));
+ const nota=$("nota").value.trim(),firma=JSON.stringify([ls.map(l=>[l.id,l.size,l.qty]),modo,nombre,cel,conjunto,torre,apto,pago,nota]);
+ if(!enviado||enviado.firma!==firma){const r=ref();enviado={firma,ref:r,key:"menu-"+r+"-"+Date.now().toString(36)};}
+ const fee=FEES[modo],total=subtotal(ls)+fee,donde=[torre&&torre.toUpperCase()!=="N/A"?"torre "+torre:"",apto?"apto "+apto:""].filter(Boolean).join(", "),f=fase();
+ const msg=["¡Hola, Serena di Mare! Soy "+nombre+" y quiero pedir:","",...ls.map(l=>"• "+l.qty+" "+l.name+" · "+SIZE_NAMES[l.size].toLowerCase()+(l.qty>1?"s":"")),"",
+  "Total: "+money(total)+(fee?" (incluye domicilio)":""),
+  modo==="recogida"?"Paso a recoger a Botánika":modo==="botanika"?"Entrega en Botánika: "+donde:"Domicilio: "+conjunto+(donde?", "+donde:""),
+  "Pago: "+pago.toLowerCase(),...(nota?["Nota: "+nota]:[]),"",
+  "Pedido #"+enviado.ref+({anticipado:" · para despachar desde las 6:30 p. m.",cerrado:" · lo envío después del cierre"}[f]||"")].join("\n");
+ try{const body=JSON.stringify({accion:"solicitud",pedido:{ref:enviado.ref,idem_key:enviado.key,nombre,celular:cel,method:modo,conjunto,torre,apto,pago,notas:nota,website:$("website").value,lines:ls.map(l=>({id:l.id,size:l.size,qty:l.qty}))}});
+  fetch(OS_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body}).catch(()=>{});}catch(err){}
+ const a=document.createElement("a");a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);a.target="_blank";a.rel="noopener noreferrer";document.body.append(a);a.click();a.remove();
+ $("refTxt").textContent="Pedido #"+enviado.ref;$("paso").hidden=true;$("listo").hidden=false;$("pedido").scrollTop=0;
+});
+$("terminar").onclick=()=>{cart.clear();enviado=null;$("form").reset();modo="";pago="";$("pedido").close();pintarBarra();};
+pintarFase();setInterval(pintarFase,60000);pintarBarra();
 </script>
-<a class="whatsapp-float" href="https://wa.me/573005041533?text=%C2%A1Hola%2C%20Serena%20di%20Mare%21%20Me%20gustar%C3%ADa%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer" aria-label="Contactar a Serena di Mare por WhatsApp" title="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2a9.9 9.9 0 0 0-8.57 14.87L2 22l5.26-1.38A9.98 9.98 0 1 0 12.04 2Zm0 18.24a8.26 8.26 0 0 1-4.21-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 1 1 7 3.86Zm4.54-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.08-.4-.12-.56.13-.16.25-.64.8-.79.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.75-.66-1.25-1.48-1.4-1.73-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.47c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.08s.89 2.42 1.02 2.58c.12.17 1.75 2.68 4.24 3.76.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.23-.17-.48-.3Z"/></svg></a>
 </body>
 </html>
