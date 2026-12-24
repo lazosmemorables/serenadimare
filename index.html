@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Serena di Mare Web V7.6 · "Feliz Navidad" sutil sobre la foto, trineo de Santa que cruza y "Noche de paz" en caja de música (24, 25 y 26 de dic); luces hasta el 6 de enero · base V7.5 · logo grande y centrado, luces de Navidad · base V7.4 · quinto sabor Chorizo y salami y nueva foto de portada (mitad hawaiana / pepperoni) · base V7.3 · pasos en orden (tamaño, entera o mitad, sabor), datos recordados en el celular, cierre "toca Enviar", nota de pago, letra más grande, mediana por defecto, sugerencia de otra pizza y medición opcional · base V7.2 · pedido guiado en 3 pasos (tamaño, sabor, entera o mitad y mitad) en la portada y en "Arma tu pizza" · base V7.1 · franja vinotinto arriba, un solo botón "Pedir ahora" y WhatsApp flotante · base V7.0 · el menú pasa a ser la página principal, con Cómo llegar (mapa ilustrado, Google Maps y Waze) · base Menú V2.1 · foto de la pizza en "Arma tu pizza" según sabor, tamaño y mitad y mitad · base V2.0 · una pantalla y pedido en dos toques · el pedido llega al OS como "Por confirmar" (idem_key "menu-…" para medir frente a la carta) · serenadimare.com/menu -->
+<!-- Serena di Mare Web V7.6.1 · música en iPhone (arranca al soltar el toque y suena con el interruptor de silencio cuando Safari lo permite) · base V7.6 · "Feliz Navidad" sutil sobre la foto, trineo de Santa que cruza y "Noche de paz" en caja de música (24, 25 y 26 de dic); luces hasta el 6 de enero · base V7.5 · logo grande y centrado, luces de Navidad · base V7.4 · quinto sabor Chorizo y salami y nueva foto de portada (mitad hawaiana / pepperoni) · base V7.3 · pasos en orden (tamaño, entera o mitad, sabor), datos recordados en el celular, cierre "toca Enviar", nota de pago, letra más grande, mediana por defecto, sugerencia de otra pizza y medición opcional · base V7.2 · pedido guiado en 3 pasos (tamaño, sabor, entera o mitad y mitad) en la portada y en "Arma tu pizza" · base V7.1 · franja vinotinto arriba, un solo botón "Pedir ahora" y WhatsApp flotante · base V7.0 · el menú pasa a ser la página principal, con Cómo llegar (mapa ilustrado, Google Maps y Waze) · base Menú V2.1 · foto de la pizza en "Arma tu pizza" según sabor, tamaño y mitad y mitad · base V2.0 · una pantalla y pedido en dos toques · el pedido llega al OS como "Por confirmar" (idem_key "menu-…" para medir frente a la carta) · serenadimare.com/menu -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -566,16 +566,22 @@ pintarFase();setInterval(pintarFase,60000);pintarBarra();
  function cancion(){let t=ctx.currentTime+.15;const t0=t;M.forEach(([n,b])=>{campana(N[n],t,b*PULSO,.5);t+=b*PULSO;});
   BAJO.forEach((n,i)=>campana(N[n],t0+i*3*PULSO,3*PULSO,.22));
   timer=setTimeout(()=>{if(activa)cancion();},(t-ctx.currentTime+3*PULSO)*1000);}
+ function desbloquear(){/* un sonido vacío dentro del toque deja el audio habilitado en iOS */
+  try{const b=ctx.createBuffer(1,1,22050),f=ctx.createBufferSource();f.buffer=b;f.connect(ctx.destination);f.start(0);}catch(e){}}
  function encender(){if(apagada)return;try{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.11;
    const eco=ctx.createDelay();eco.delayTime.value=.32;const fb=ctx.createGain();fb.gain.value=.28;
    master.connect(ctx.destination);master.connect(eco);eco.connect(fb);fb.connect(eco);eco.connect(ctx.destination);}
-  ctx.resume();if(!activa){activa=true;cancion();}btn.setAttribute("aria-pressed","true");}catch(e){}}
+  desbloquear();const p=ctx.resume();if(!activa){activa=true;if(p&&p.then)p.then(cancion,cancion);else cancion();}btn.setAttribute("aria-pressed","true");}catch(e){}}
  function apagar(){activa=false;clearTimeout(timer);try{ctx&&ctx.suspend();}catch(e){}btn.setAttribute("aria-pressed","false");}
  btn.addEventListener("click",e=>{e.stopPropagation();
   if(activa){apagada=true;try{sessionStorage.setItem("sdm.musica","off");}catch(x){}apagar();}
   else{apagada=false;try{sessionStorage.removeItem("sdm.musica");}catch(x){}encender();}});
- const primerToque=e=>{if(e.target.closest&&e.target.closest("#musica"))return;removeEventListener("pointerdown",primerToque,true);encender();};
- addEventListener("pointerdown",primerToque,true);
+ /* iPhone: Safari solo acepta audio al terminar el toque (touchend/click, no al apoyar el dedo),
+    y el interruptor de silencio apaga este tipo de audio salvo que se declare como reproducción. */
+ try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
+ const EVENTOS=["touchend","click","keydown"];
+ const primerToque=e=>{if(e.target&&e.target.closest&&e.target.closest("#musica"))return;EVENTOS.forEach(ev=>removeEventListener(ev,primerToque,true));encender();};
+ EVENTOS.forEach(ev=>addEventListener(ev,primerToque,true));
 })();
 /* Medición opcional: pega aquí el token de Cloudflare Web Analytics (gratis, sin cookies). Vacío = no mide nada. */
 const CF_TOKEN="";
