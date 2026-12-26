@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Serena di Mare Web V7.6.2 · "Toca para escuchar" bajo el saludo (opcional, no bloquea) · base V7.6.1 · música en iPhone (arranca al soltar el toque y suena con el interruptor de silencio cuando Safari lo permite) · base V7.6 · "Feliz Navidad" sutil sobre la foto, trineo de Santa que cruza y "Noche de paz" en caja de música (24, 25 y 26 de dic); luces hasta el 6 de enero · base V7.5 · logo grande y centrado, luces de Navidad · base V7.4 · quinto sabor Chorizo y salami y nueva foto de portada (mitad hawaiana / pepperoni) · base V7.3 · pasos en orden (tamaño, entera o mitad, sabor), datos recordados en el celular, cierre "toca Enviar", nota de pago, letra más grande, mediana por defecto, sugerencia de otra pizza y medición opcional · base V7.2 · pedido guiado en 3 pasos (tamaño, sabor, entera o mitad y mitad) en la portada y en "Arma tu pizza" · base V7.1 · franja vinotinto arriba, un solo botón "Pedir ahora" y WhatsApp flotante · base V7.0 · el menú pasa a ser la página principal, con Cómo llegar (mapa ilustrado, Google Maps y Waze) · base Menú V2.1 · foto de la pizza en "Arma tu pizza" según sabor, tamaño y mitad y mitad · base V2.0 · una pantalla y pedido en dos toques · el pedido llega al OS como "Por confirmar" (idem_key "menu-…" para medir frente a la carta) · serenadimare.com/menu -->
+<!-- Serena di Mare Web V7.6.3 · celulares de otros países (indicativo: Colombia por defecto, EE. UU., España y otros) · base V7.6.2 · "Toca para escuchar" bajo el saludo (opcional, no bloquea) · base V7.6.1 · música en iPhone (arranca al soltar el toque y suena con el interruptor de silencio cuando Safari lo permite) · base V7.6 · "Feliz Navidad" sutil sobre la foto, trineo de Santa que cruza y "Noche de paz" en caja de música (24, 25 y 26 de dic); luces hasta el 6 de enero · base V7.5 · logo grande y centrado, luces de Navidad · base V7.4 · quinto sabor Chorizo y salami y nueva foto de portada (mitad hawaiana / pepperoni) · base V7.3 · pasos en orden (tamaño, entera o mitad, sabor), datos recordados en el celular, cierre "toca Enviar", nota de pago, letra más grande, mediana por defecto, sugerencia de otra pizza y medición opcional · base V7.2 · pedido guiado en 3 pasos (tamaño, sabor, entera o mitad y mitad) en la portada y en "Arma tu pizza" · base V7.1 · franja vinotinto arriba, un solo botón "Pedir ahora" y WhatsApp flotante · base V7.0 · el menú pasa a ser la página principal, con Cómo llegar (mapa ilustrado, Google Maps y Waze) · base Menú V2.1 · foto de la pizza en "Arma tu pizza" según sabor, tamaño y mitad y mitad · base V2.0 · una pantalla y pedido en dos toques · el pedido llega al OS como "Por confirmar" (idem_key "menu-…" para medir frente a la carta) · serenadimare.com/menu -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -132,6 +132,10 @@ dialog.hoja[open]{animation:sube .22s ease-out}
 .campo input,.campo textarea{display:block;width:100%;margin-top:5px;min-height:48px;padding:10px 12px;border:1px solid var(--sand);background:#fff;color:var(--cafe);font:600 16px var(--sans);border-radius:0}
 .campo textarea{min-height:64px;resize:vertical}
 .fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tel{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:8px;margin-top:5px}
+.tel select{min-height:48px;padding:0 8px;border:1px solid var(--sand);background:#fff;color:var(--cafe);font:700 14px var(--sans);border-radius:0;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#771f25 50%),linear-gradient(135deg,#771f25 50%,transparent 50%);background-position:calc(100% - 14px) 21px,calc(100% - 9px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:24px}
+.tel input{margin-top:0!important}
+.hp-vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .totales{margin-top:16px;padding-top:10px;border-top:1px solid var(--sand);font-size:14px}
 .totales div{display:flex;justify-content:space-between;padding:3px 0}
@@ -381,7 +385,7 @@ dialog.hoja[open]{animation:sube .22s ease-out}
 <button type="button" class="op" data-m="domicilio"><b>Domicilio Zona Manzanillo</b><small>$5.000</small></button>
 </div>
 <label class="campo">Tu nombre<input id="nombre" autocomplete="given-name" maxlength="80" placeholder="Ej. Camila" required></label>
-<label class="campo">Celular (WhatsApp)<input id="celular" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="Ej. 300 123 4567" required></label>
+<div class="campo">Celular (WhatsApp)<div class="tel"><label class="hp-vis" for="indicativo">País</label><select id="indicativo" aria-label="Indicativo del país"><option value="57">+57 Colombia</option><option value="1">+1 EE. UU. / Canadá</option><option value="34">+34 España</option><option value="58">+58 Venezuela</option><option value="52">+52 México</option><option value="507">+507 Panamá</option><option value="593">+593 Ecuador</option><option value="51">+51 Perú</option><option value="56">+56 Chile</option><option value="54">+54 Argentina</option><option value="55">+55 Brasil</option><option value="44">+44 Reino Unido</option><option value="33">+33 Francia</option><option value="39">+39 Italia</option><option value="49">+49 Alemania</option><option value="otro">Otro país</option></select><input id="celular" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="Ej. 300 123 4567" aria-label="Número de celular" required></div></div>
 <label class="hp" aria-hidden="true">No llenar<input id="website" tabindex="-1" autocomplete="off"></label>
 <label class="campo" id="campoConjunto" hidden>Conjunto<input id="conjunto" maxlength="80" placeholder="Ej. Inawa"></label>
 <div class="fila" id="campoApto" hidden><label class="campo">Torre<input id="torre" maxlength="40" placeholder="Ej. 2"></label><label class="campo">Apto o casa<input id="apto" maxlength="40" placeholder="Ej. 403"></label></div>
@@ -481,7 +485,7 @@ const DATOS_KEY="sdm.cliente.v1";
 function leerDatos(){try{return JSON.parse(localStorage.getItem(DATOS_KEY)||"null");}catch(e){return null;}}
 function guardarDatos(d){try{localStorage.setItem(DATOS_KEY,JSON.stringify(d));}catch(e){}}
 function cargarDatos(){const d=leerDatos();if(!d||$("nombre").value)return;
- $("nombre").value=d.nombre||"";$("celular").value=d.celular||"";$("conjunto").value=d.conjunto||"";$("torre").value=d.torre||"";$("apto").value=d.apto||"";
+ $("nombre").value=d.nombre||"";$("celular").value=d.celular||"";if(d.ind)$("indicativo").value=d.ind;$("conjunto").value=d.conjunto||"";$("torre").value=d.torre||"";$("apto").value=d.apto||"";
  if(!modo&&d.modo)modo=d.modo;if(!pago&&d.pago)pago=d.pago;$("guardado").hidden=false;}
 function abrirPedido(){cargarDatos();$("paso").hidden=false;$("listo").hidden=true;$("error").hidden=true;pintarPedido();$("pedido").showModal();}
 function pintarPedido(){
@@ -503,25 +507,31 @@ function pintarPedido(){
 }
 $("modos").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b){modo=b.dataset.m;pintarPedido();}});
 $("pagos").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){pago=b.dataset.p;pintarPedido();}});
-$("olvidar").onclick=()=>{try{localStorage.removeItem(DATOS_KEY);}catch(e){}["nombre","celular","conjunto","torre","apto"].forEach(id=>$(id).value="");modo="";pago="";$("guardado").hidden=true;pintarPedido();};
+$("olvidar").onclick=()=>{try{localStorage.removeItem(DATOS_KEY);}catch(e){}["nombre","celular","conjunto","torre","apto"].forEach(id=>$(id).value="");$("indicativo").value="57";modo="";pago="";$("guardado").hidden=true;pintarPedido();};
 $("otra").onclick=()=>{$("pedido").close();abrirArma();};
 document.querySelectorAll("[data-cerrar]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 document.querySelectorAll("dialog.hoja").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close();}));
 
-function celular(v){let d=String(v||"").replace(/\D/g,"");if(d.length===12&&d.startsWith("57"))d=d.slice(2);return /^3\d{9}$/.test(d)?d:"";}
+/* Colombia: 10 dígitos que empiezan por 3 (se guarda así). Otros países: "+" indicativo y número, de 8 a 15 dígitos en total. */
+function celular(v,ind){const t=String(v||"").trim();let d=t.replace(/\D/g,"");
+ if(ind==="otro"&&!t.startsWith("+"))return "";
+ if(ind==="otro"||(t.startsWith("+")&&!t.startsWith("+57"))){if(ind!=="otro"&&ind!=="57"&&!t.startsWith("+"))d=ind+d;return d.length>=8&&d.length<=15&&!/^57/.test(d)?"+"+d:(/^573\d{9}$/.test(d)?d.slice(2):"");}
+ if(ind&&ind!=="57"){if(d.startsWith(ind)&&d.length>ind.length+6)d=d.slice(ind.length);d=ind+d;return d.length>=8&&d.length<=15?"+"+d:"";}
+ if(d.length===12&&d.startsWith("57"))d=d.slice(2);return /^3\d{9}$/.test(d)?d:"";}
+$("indicativo").addEventListener("change",()=>{const i=$("indicativo").value;$("celular").placeholder=i==="57"?"Ej. 300 123 4567":i==="1"?"Ej. 305 555 1234":i==="otro"?"Ej. +34 612 345 678":"Tu número";});
 function ref(){const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789",b=new Uint8Array(5);crypto.getRandomValues(b);return[...b].map(x=>A[x%A.length]).join("");}
 function falta(msg,el){$("error").textContent=msg;$("error").hidden=false;if(el){el.focus();el.scrollIntoView({block:"center",behavior:"smooth"});}}
 $("form").addEventListener("submit",e=>{e.preventDefault();$("error").hidden=true;
  const ls=lineas();if(!ls.length)return;
  if(!modo)return falta("Elige cómo recibes tu pedido.",$("modos").querySelector("button"));
  const nombre=$("nombre").value.trim();if(!nombre)return falta("Escribe tu nombre.",$("nombre"));
- const cel=celular($("celular").value);if(!cel)return falta("Escribe tu celular de 10 dígitos, empieza por 3.",$("celular"));
+ const ind=$("indicativo").value,cel=celular($("celular").value,ind);if(!cel)return falta(ind==="57"?"Escribe tu celular de 10 dígitos, empieza por 3. Si es de otro país, elige el país.":ind==="otro"?"Escribe el número con + y el indicativo, por ejemplo +34 612 345 678.":"Revisa el número: escríbelo sin el indicativo.",$("celular"));
  const conjunto=modo==="botanika"?"Botánika":$("conjunto").value.trim(),torre=$("torre").value.trim(),apto=$("apto").value.trim();
  if(modo==="domicilio"){if(!conjunto)return falta("Escribe tu conjunto.",$("conjunto"));
   if(/botanika|botanica/.test(conjunto.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()))return falta("Si vives en Botánika, elige Entrega en Botánika: es gratis.",$("modos").querySelector('[data-m="botanika"]'));}
  if(modo!=="recogida"){if(!torre)return falta("Escribe tu torre (o N/A).",$("torre"));if(!apto)return falta("Escribe tu apartamento o casa.",$("apto"));}
  if(!pago)return falta("Elige cómo pagas.",$("pagos").querySelector("button"));
- guardarDatos({nombre,celular:cel,modo,conjunto:modo==="domicilio"?conjunto:"",torre,apto,pago});
+ guardarDatos({nombre,celular:$("celular").value.trim(),ind,modo,conjunto:modo==="domicilio"?conjunto:"",torre,apto,pago});
  const nota=$("nota").value.trim(),firma=JSON.stringify([ls.map(l=>[l.id,l.size,l.qty]),modo,nombre,cel,conjunto,torre,apto,pago,nota]);
  if(!enviado||enviado.firma!==firma){const r=ref();enviado={firma,ref:r,key:"menu-"+r+"-"+Date.now().toString(36)};}
  const fee=FEES[modo],total=subtotal(ls)+fee,donde=[torre&&torre.toUpperCase()!=="N/A"?"torre "+torre:"",apto?"apto "+apto:""].filter(Boolean).join(", "),f=fase();
